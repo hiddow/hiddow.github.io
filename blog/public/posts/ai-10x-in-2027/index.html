@@ -1,0 +1,1037 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<meta name="description" content="Elad Gil 对 2027 年 AI 发展、智能体与产业落地的预测，中文版。">
+<title>2027：AI 的十倍加速 — Elad Gil</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=IBM+Plex+Mono:wght@400;500&amp;family=Noto+Sans+SC:wght@400;500;600;700&amp;family=Noto+Serif+SC:wght@600;700;900&amp;display=swap" rel="stylesheet">
+<style>
+/* Balanced Tech Editorial · Centered Header + Open Canvas · 24 Sections · Noto Serif SC + Noto Sans SC + IBM Plex Mono · Crisp White #FFFFFF + Cobalt #2A47D4 / Burnt Amber #B84214 · 0px Radius · Pull Quote Emphasis · SVG Icons + 4 Conceptual Vector Charts */
+
+:root {
+  --paper: #FFFFFF;
+  --ink: #111318;
+  --ink2: #2D323E;
+  --mute: #525968;
+  --hair: #DFE3EA;
+  --tint: #F4F6FA;
+  --accent: #2A47D4;
+  --accent-text: #1B33A6;
+  --accent-2: #B84214;
+  --accent-2-text: #8F2F0A;
+  --accent-3: #0D7A66;
+  --pad-x: clamp(24px, 10.4vw, 112px);
+}
+
+*, *::before, *::after { box-sizing: border-box; }
+
+html {
+  background: var(--paper);
+  color: var(--ink);
+  font-family: 'Noto Sans SC', -apple-system, BlinkMacSystemFont, sans-serif;
+  font-size: 16.5px;
+  line-height: 1.82;
+  -webkit-font-smoothing: antialiased;
+}
+
+body {
+  margin: 0;
+  padding: 64px var(--pad-x) 92px;
+  background: var(--paper);
+}
+
+.page {
+  display: grid;
+  grid-template-columns: repeat(12, minmax(0, 1fr));
+  gap: 0 24px;
+}
+
+.span-all { grid-column: 1 / -1; }
+.measure { grid-column: 2 / 12; max-width: 72ch; }
+.wide { grid-column: 1 / -1; }
+
+@media screen and (max-width: 900px) {
+  .measure { grid-column: 1 / -1; max-width: 100%; }
+}
+
+/* Header */
+.hero {
+  grid-column: 1 / -1;
+  padding-bottom: 44px;
+  border-bottom: 2px solid var(--ink);
+  margin-bottom: 48px;
+}
+
+h1 {
+  font-family: 'Noto Serif SC', Georgia, serif;
+  font-size: clamp(40px, 6.2vw, 72px);
+  font-weight: 900;
+  line-height: 1.15;
+  letter-spacing: -0.02em;
+  color: var(--ink);
+  margin: 0 0 20px;
+  text-wrap: pretty;
+}
+
+.deck {
+  font-size: clamp(19px, 2.1vw, 23px);
+  font-weight: 500;
+  line-height: 1.5;
+  color: var(--ink2);
+  margin: 0 0 18px;
+  max-width: 60ch;
+}
+
+.meta {
+  font-size: 14px;
+  color: var(--mute);
+  display: flex;
+  flex-wrap: wrap;
+  gap: 8px 20px;
+  align-items: center;
+}
+
+.meta a {
+  color: var(--accent-text);
+  text-decoration: underline;
+  text-underline-offset: 3px;
+}
+
+/* Typography & Sections */
+.lead-prose {
+  margin-bottom: 52px;
+}
+
+.lead-prose p {
+  font-size: 17.5px;
+  line-height: 1.85;
+  color: var(--ink2);
+  margin: 0 0 18px;
+}
+
+.sec {
+  grid-column: 1 / -1;
+  margin-top: 64px;
+  padding-top: 32px;
+  border-top: 1px solid var(--hair);
+  display: grid;
+  grid-template-columns: repeat(12, minmax(0, 1fr));
+  gap: 0 24px;
+}
+
+.sec-body {
+  grid-column: 2 / 12;
+  max-width: 72ch;
+}
+
+@media screen and (max-width: 900px) {
+  .sec-body { grid-column: 1 / -1; max-width: 100%; }
+}
+
+.sec-head {
+  grid-column: 2 / 12;
+  display: flex;
+  align-items: flex-start;
+  gap: 14px;
+  margin-bottom: 20px;
+}
+
+@media screen and (max-width: 900px) {
+  .sec-head { grid-column: 1 / -1; }
+}
+
+.sec-icon {
+  flex: 0 0 36px;
+  width: 36px;
+  height: 36px;
+  color: var(--accent);
+  margin-top: 2px;
+}
+
+.sec-icon.amber { color: var(--accent-2); }
+.sec-icon.teal { color: var(--accent-3); }
+
+h2 {
+  font-family: 'Noto Serif SC', Georgia, serif;
+  font-size: clamp(24px, 3vw, 32px);
+  font-weight: 700;
+  line-height: 1.3;
+  letter-spacing: -0.01em;
+  color: var(--ink);
+  margin: 0;
+  text-wrap: pretty;
+}
+
+h3 {
+  font-size: 18px;
+  font-weight: 700;
+  color: var(--ink);
+  margin: 26px 0 8px;
+  display: flex;
+  align-items: center;
+  gap: 8px;
+}
+
+p {
+  color: var(--ink2);
+  margin: 0 0 18px;
+  font-size: 16.5px;
+  line-height: 1.85;
+}
+
+p:last-child { margin-bottom: 0; }
+
+strong {
+  color: var(--ink);
+  font-weight: 600;
+}
+
+em {
+  font-style: italic;
+}
+
+.aside-note {
+  color: var(--mute);
+  font-size: 15px;
+}
+
+/* Lists */
+ul, ol {
+  margin: 14px 0 20px;
+  padding-left: 24px;
+  color: var(--ink2);
+}
+
+li {
+  margin-bottom: 10px;
+  line-height: 1.78;
+}
+
+li strong { color: var(--ink); }
+
+/* Pull Quote */
+.pull-quote {
+  grid-column: 2 / 12;
+  margin: 34px 0 30px;
+  padding: 6px 0 6px 26px;
+  border-left: 4px solid var(--accent);
+  font-family: 'Noto Serif SC', Georgia, serif;
+  font-size: clamp(22px, 2.6vw, 29px);
+  font-weight: 700;
+  line-height: 1.48;
+  color: var(--ink);
+}
+
+.pull-quote cite {
+  display: block;
+  margin-top: 10px;
+  font-family: 'Noto Sans SC', sans-serif;
+  font-style: normal;
+  font-size: 14px;
+  font-weight: 500;
+  color: var(--mute);
+}
+
+@media screen and (max-width: 900px) {
+  .pull-quote { grid-column: 1 / -1; }
+}
+
+/* Figures & Charts */
+figure {
+  grid-column: 1 / -1;
+  margin: 36px 0 28px;
+  padding: 0;
+}
+
+.fig-title {
+  font-size: 19px;
+  font-weight: 700;
+  line-height: 1.35;
+  color: var(--ink);
+  margin: 0 0 12px;
+}
+
+figure svg.chart {
+  display: block;
+  width: 100%;
+  height: auto;
+  overflow: visible;
+}
+
+figcaption {
+  font-size: 13px;
+  color: var(--mute);
+  margin-top: 10px;
+  line-height: 1.5;
+}
+
+.mono {
+  font-family: 'IBM Plex Mono', monospace;
+  font-size: 12.5px;
+}
+
+/* Pure CSS SVG hover delight */
+svg.chart .hover-item {
+  transition: opacity 0.16s ease;
+  cursor: default;
+}
+svg.chart:hover .hover-item:not(:hover) {
+  opacity: 0.72;
+}
+
+/* Open Table */
+.table-wrap {
+  grid-column: 1 / -1;
+  overflow-x: auto;
+  margin: 30px 0 24px;
+}
+
+table {
+  width: 100%;
+  border-collapse: collapse;
+  font-size: 15px;
+  text-align: left;
+}
+
+th {
+  font-weight: 700;
+  color: var(--ink);
+  border-bottom: 2px solid var(--ink);
+  padding: 12px 14px 10px 0;
+  vertical-align: bottom;
+  font-size: 14px;
+}
+
+td {
+  color: var(--ink2);
+  border-bottom: 1px solid var(--hair);
+  padding: 14px 14px 14px 0;
+  vertical-align: top;
+  line-height: 1.6;
+}
+
+td.num {
+  font-family: 'IBM Plex Mono', monospace;
+  font-size: 14px;
+  font-weight: 500;
+  color: var(--ink);
+  white-space: nowrap;
+}
+
+/* Multi-column open strips */
+.strip-3 {
+  grid-column: 1 / -1;
+  display: grid;
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+  gap: 24px 28px;
+  margin: 26px 0 22px;
+}
+
+.strip-2 {
+  grid-column: 2 / 12;
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 24px 32px;
+  margin: 22px 0 18px;
+}
+
+@media screen and (max-width: 820px) {
+  .strip-3, .strip-2 {
+    grid-column: 1 / -1;
+    grid-template-columns: 1fr;
+    gap: 20px;
+  }
+}
+
+.strip-item {
+  border-top: 2px solid var(--accent);
+  padding-top: 14px;
+}
+
+.strip-item.amber { border-top-color: var(--accent-2); }
+.strip-item.teal { border-top-color: var(--accent-3); }
+
+.strip-num {
+  font-family: 'IBM Plex Mono', monospace;
+  font-size: 28px;
+  font-weight: 500;
+  color: var(--accent-text);
+  line-height: 1.2;
+  margin-bottom: 6px;
+}
+
+.strip-item.amber .strip-num { color: var(--accent-2-text); }
+.strip-item.teal .strip-num { color: #095C4C; }
+
+.strip-item h4 {
+  font-size: 16.5px;
+  font-weight: 700;
+  color: var(--ink);
+  margin: 0 0 6px;
+}
+
+.strip-item p {
+  font-size: 14.5px;
+  line-height: 1.68;
+  margin: 0;
+}
+
+/* Full-bleed closing band */
+.band {
+  grid-column: 1 / -1;
+  margin: 68px calc(-1 * var(--pad-x)) 0;
+  padding: 52px var(--pad-x) 56px;
+  background: var(--tint);
+  border-top: 2px solid var(--ink);
+}
+
+.band-inner {
+  max-width: 72ch;
+  margin: 0 auto;
+}
+
+.band h2 {
+  margin-bottom: 18px;
+}
+
+/* Footer sources */
+.sources {
+  grid-column: 1 / -1;
+  margin-top: 52px;
+  padding-top: 24px;
+  border-top: 1px solid var(--hair);
+  font-size: 14px;
+  color: var(--mute);
+}
+
+.sources h2 {
+  font-family: 'Noto Sans SC', sans-serif;
+  font-size: 16px;
+  margin-bottom: 10px;
+}
+
+.sources a {
+  color: var(--accent-text);
+  text-decoration: underline;
+  text-underline-offset: 2px;
+}
+
+@media print {
+  @page { size: A4; margin: 12mm 8mm; background: var(--paper, #fff); }
+  :root { --pad-x: 4mm; }
+  html, body { -webkit-print-color-adjust: exact; print-color-adjust: exact; }
+  body { margin: 0 !important; padding: 0 var(--pad-x) !important; }
+  *:not(.img-wrap) { overflow: visible !important; }
+  * { white-space: normal !important; }
+  section, .sec, .sec-s { margin-top: 32px !important; }
+  table { display: table !important; width: 100% !important; max-width: 100% !important; table-layout: auto !important; border-collapse: collapse; font-size: 12px; }
+  thead { display: table-header-group; }
+  tfoot { display: table-row-group; }
+  th, td { overflow-wrap: break-word; padding: 6px 8px !important; }
+  img, svg { max-width: 100% !important; max-height: 185mm; height: auto; }
+  pre, code { white-space: pre-wrap !important; overflow-wrap: break-word; }
+  tr, li, dt, dd, img, svg, figure, blockquote, pre, article, section > div > div, section > div:has(> h2:last-child, > h3:last-child), .strip-3, .strip-2 { break-inside: avoid; }
+  h1, h2, h3, h4, h5, h6, dt, :first-child:has(+ h2, + h3, + h4) { break-after: avoid; break-inside: avoid; }
+  p { orphans: 3; widows: 3; }
+  main > :last-child, section:last-child, ol:last-child, ul:last-child, li:last-child { margin-bottom: 0 !important; }
+}
+</style>
+</head>
+<body>
+<nav aria-label="博客导航" style="margin-bottom:24px;font-size:14px"><a href="../../" style="color:#1B33A6;text-underline-offset:3px">← 返回 IfShare</a></nav>
+<main class="page">
+
+  <header class="hero">
+    <h1>2027：AI 的十倍加速</h1>
+    <p class="deck">眼下发生的事情太多了。随手记点杂感，多半会有错。</p>
+    <div class="meta">
+      <span>作者：<strong>Elad Gil</strong></span>
+      <span>原发日期：2026 年 12 月 17 日</span>
+      <span>原文：<a href="https://blog.eladgil.com/p/ai-10x-in-2027" target="_blank" rel="noopener noreferrer">Elad Blog | Substack</a> · <a href="https://x.com/eladgil/status/2133665154470683001" target="_blank" rel="noopener noreferrer">X 原帖</a></span>
+    </div>
+  </header>
+
+  <div class="measure lead-prose">
+    <p>AI 领域的一切都在持续加速。科技界正处在一片剧烈的动荡期，几乎没有什么是不变或确定的。每一周都在发生巨变，如今的一年，体感上就像正常周期里的两三年。一年前的事件或技术突破（Claude Opus 4.5 才发布了一年！）感觉已经像是上个时代的事了。有的公司能在两年内从零冲到 10 亿美元营收，而世界上绝大多数人，其实还没怎么感受到 AI 带来的真正冲击。数学界已经跨过了自己的拐点；生物学正在剧变（但受限于监管和线下湿实验的物理周期，见效会慢一些）；机器人领域不断冒出很酷的早期成果；弱递归自我改进（弱 RSI）也正一步步照进现实。</p>
+    <p>这是一个极其特殊的时代。</p>
+    <p>以下是我的部分想法和预测。眼下变化太快、不确定性极高，其中很多肯定会被证伪。冲吧！（LFG！）</p>
+    <p class="aside-note">（题外话：时间紧、没怎么睡，有些部分写得比较简略。本来还计划画一大堆图表来着，哈哈。）</p>
+  </div>
+
+  <!-- 1. Ramp into the singularity -->
+  <section class="sec">
+    <div class="sec-head">
+      <svg class="sec-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+        <path d="M3 19 L9 17 Q16 14 21 4"/><polyline points="16 4 21 4 21 9"/><line x1="3" y1="21" x2="21" y2="21" stroke-opacity="0.35"/>
+      </svg>
+      <h2>驶向奇点的加速坡道</h2>
+    </div>
+    <div class="sec-body">
+      <p>2025 年 11 月堪称科技史上最重要的节点之一。随着 Anthropic 发布 Claude Opus 4.5 及其惊艳的编程能力，智能体（Agentic）时代、递归自我改进（RSI）等议题，正式成为整个下游应用生态的头等大事。这些能力要完全渗透到各行各业，或许需要数年甚至十年，但那一刻的意义怎么高估都不为过。当然，在这之前还有 OpenAI 发布 ChatGPT 和 o1 推理模型这些里程碑。照这个势头，2027 年同样会是大年——甚至更大。</p>
+    </div>
+  </section>
+
+  <!-- 2. AI exponent -->
+  <section class="sec">
+    <div class="sec-head">
+      <svg class="sec-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+        <path d="M3 20 Q13 19 20 5"/><line x1="3" y1="20" x2="20" y2="12" stroke-dasharray="3 2.5"/><line x1="3" y1="20" x2="20" y2="16" stroke-opacity="0.45"/>
+      </svg>
+      <h2>AI 指数律：认知与落地是线性的，能力是指数级的</h2>
+    </div>
+    <div class="sec-body">
+      <p>AI 的能力正沿指数曲线复利狂飙；外界对 AI 的信息传播大致是线性的，依然依赖传统媒体和口耳相传；而实际部署和落地还要更慢半拍。这就在顶尖实验室、其他 AI 公司以及大众社会之间拉开了明显的时间差，撕出两道落差：</p>
+      <ol>
+        <li><strong>认知差（Understanding gap）。</strong> 外界对 AI 真实能力的理解正被越甩越远。顶尖实验室领先湾区其他 AI 公司半年，湾区 AI 圈领先整个科技界半年，而科技界又领先主流社会一年以上。</li>
+        <li><strong>落地差（Deployment gap）。</strong> 对大众市场来说，实际部署比认知传播还要滞后。这意味着，今天头部大模型实验室以及靠 Token 消耗变现的周边公司，眼下看似庞大的营收，三五年后再回头看恐怕微不足道——因为全球真正规模化用上 AI 的场景还少之又少。</li>
+      </ol>
+    </div>
+
+    <figure>
+      <p class="fig-title">能力指数级狂飙与线性传播、滞后部署之间，正拉开越来越大的“认知差”与“落地差”</p>
+      <svg class="chart" viewBox="0 0 720 340" role="img" aria-label="AI能力指数增长 vs 信息传播与实际部署的线性滞后示意图">
+        <!-- Gridlines -->
+        <line x1="70" y1="270" x2="670" y2="270" stroke="#111318" stroke-width="1.4"/>
+        <line x1="70" y1="270" x2="70" y2="40" stroke="#111318" stroke-width="1.4"/>
+        <line x1="70" y1="200" x2="670" y2="200" stroke="#DFE3EA" stroke-width="1" stroke-dasharray="4 4"/>
+        <line x1="70" y1="130" x2="670" y2="130" stroke="#DFE3EA" stroke-width="1" stroke-dasharray="4 4"/>
+        <line x1="70" y1="60" x2="670" y2="60" stroke="#DFE3EA" stroke-width="1" stroke-dasharray="4 4"/>
+
+        <!-- Gap shaded regions (subtle, no card box) -->
+        <path d="M 70 264 C 240 258, 390 218, 560 54 L 560 156 L 70 264 Z" fill="#2A47D4" fill-opacity="0.06"/>
+        <path d="M 70 264 L 560 156 L 560 216 L 70 264 Z" fill="#B84214" fill-opacity="0.06"/>
+
+        <!-- Curves -->
+        <g class="hover-item">
+          <title>AI 真实能力：沿指数曲线复利增长</title>
+          <path d="M 70 264 C 240 258, 390 218, 560 54" fill="none" stroke="#2A47D4" stroke-width="3.2" stroke-linecap="round"/>
+          <circle cx="560" cy="54" r="5" fill="#2A47D4"/>
+          <text x="572" y="59" font-size="14" font-weight="700" fill="#1B33A6">AI 真实能力</text>
+          <text x="572" y="76" font-size="12.5" fill="#525968">指数级复利</text>
+        </g>
+
+        <g class="hover-item">
+          <title>信息传播与认知：大致呈线性扩散</title>
+          <line x1="70" y1="264" x2="560" y2="156" stroke="#525968" stroke-width="2.4" stroke-dasharray="7 5"/>
+          <circle cx="560" cy="156" r="4.5" fill="#525968"/>
+          <text x="572" y="159" font-size="14" font-weight="700" fill="#2D323E">信息传播</text>
+          <text x="572" y="176" font-size="12.5" fill="#525968">近似线性</text>
+        </g>
+
+        <g class="hover-item">
+          <title>企业与社会实际部署：比认知传播更加滞后</title>
+          <line x1="70" y1="264" x2="560" y2="216" stroke="#B84214" stroke-width="2.6"/>
+          <circle cx="560" cy="216" r="4.5" fill="#B84214"/>
+          <text x="572" y="219" font-size="14" font-weight="700" fill="#8F2F0A">实际部署</text>
+          <text x="572" y="236" font-size="12.5" fill="#525968">更为滞后</text>
+        </g>
+
+        <!-- Vertical gap brackets -->
+        <line x1="485" y1="108" x2="485" y2="169" stroke="#2A47D4" stroke-width="1.5"/>
+        <text x="476" y="142" font-size="13" font-weight="600" fill="#1B33A6" text-anchor="end">认知差</text>
+
+        <line x1="518" y1="168" x2="518" y2="218" stroke="#B84214" stroke-width="1.5"/>
+        <text x="509" y="198" font-size="13" font-weight="600" fill="#8F2F0A" text-anchor="end">落地差</text>
+
+        <!-- Axis labels -->
+        <text x="70" y="295" font-size="13" fill="#525968">2023</text>
+        <text x="233" y="295" font-size="13" fill="#525968" text-anchor="middle">2024</text>
+        <text x="396" y="295" font-size="13" fill="#525968" text-anchor="middle">2025.11 (Opus 4.5)</text>
+        <text x="560" y="295" font-size="13" font-weight="600" fill="#111318" text-anchor="middle">2027+</text>
+        <text x="56" y="54" font-size="12.5" fill="#525968" text-anchor="end">高</text>
+        <text x="56" y="268" font-size="12.5" fill="#525968" text-anchor="end">低</text>
+      </svg>
+      <figcaption>概念示意图：据 Elad Gil 原文“认知差（顶尖实验室领先湾区 AI 半年 → 科技界半年 → 主流社会 1 年+）”与“部署滞后”论述绘制，纵轴为相对能力/渗透水平，无具体绝对数值。</figcaption>
+    </figure>
+  </section>
+
+  <!-- 3. Exponential vs Linear Companies -->
+  <section class="sec">
+    <div class="sec-head">
+      <svg class="sec-icon amber" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+        <polyline points="22 7 13.5 15.5 8.5 10.5 2 17"/><polyline points="16 7 22 7 22 13"/>
+      </svg>
+      <h2>指数型公司 vs 线性公司</h2>
+    </div>
+    <div class="sec-body">
+      <p>每隔一段时间，就会出现一次颠覆性的技术跃迁。早期的互联网是一次，移动互联网是一次，AI 是最新的一次。在指数级扩张阶段，总会有极少数公司定义并推动这场浪潮，最终成长为跨时代的巨头——互联网时代是 Google、Amazon 和 Meta，AI 时代（目前来看）是 Anthropic 和 OpenAI。</p>
+      <p>公司以指数级速度狂飙时，理应匹配指数级估值。市场周期之所以恶化，往往是因为线性公司拿到了指数级估值。2020 到 2021 年，疫情提前透支了未来需求，把大批线性公司的增长曲线拉陡，就酿成过这种错配；眼下，同样的剧本正在大量重演。</p>
+      <p>用指数级的价格去买线性公司，结局注定惨烈。</p>
+    </div>
+
+    <blockquote class="pull-quote">
+      “你应该为指数型公司支付指数级的价格，为线性公司支付线性的价格。”
+      <cite>— Chris Emanuel，新加坡政府投资公司（GIC）</cite>
+    </blockquote>
+  </section>
+
+  <!-- 4. The 99%, 1%, 0.0001% -->
+  <section class="sec">
+    <div class="sec-head">
+      <svg class="sec-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+        <polygon points="12 3 21 20 3 20"/><line x1="7.5" y1="12" x2="16.5" y2="12"/><line x1="9.8" y1="7.5" x2="14.2" y2="7.5"/>
+      </svg>
+      <h2>AI 世界的 99%、1% 和 0.0001%</h2>
+    </div>
+
+    <div class="strip-3">
+      <div class="strip-item">
+        <div class="strip-num">99%</div>
+        <h4>活在一两年前</h4>
+        <p>日常用 ChatGPT、Claude 或 Muse、Instinct，停在线性轨道上，偶尔被媒体的网络安全新闻弄得心慌。</p>
+      </div>
+      <div class="strip-item teal">
+        <div class="strip-num">1%</div>
+        <h4>活在今天</h4>
+        <p>彻底 AI 原生，激进采用工具；加速建数据中心、研发新药、一个月走完数学界一个世纪的进展。</p>
+      </div>
+      <div class="strip-item amber">
+        <div class="strip-num">0.0001%</div>
+        <h4>活在未来</h4>
+        <p>身处两到四家顶尖（SOTA）实验室内部，提前调用未公开模型，率先证明定理、合成分子、洞察宇宙。</p>
+      </div>
+    </div>
+
+    <div class="sec-body">
+      <p>未来两年，世界会分化成两个群体。绝大多数人——那 <strong>99%</strong>——日常用用 ChatGPT、Claude，或者 Muse、Instinct，聊聊 AI 帮了自己多少忙，偶尔被媒体渲染的网络安全新闻搞得心慌意乱。</p>
+      <p>而那 <strong>1%</strong> 的人将被彻底加速。他们激进地拥抱工具、全面转向 AI 原生：借着 AI 以史无前例的速度建起数据中心、研发新药，甚至在一个月里走完数学界一个世纪的进展。一小批 AI 原生公司将重塑物理世界，活在进步的指数曲线上；其余 99% 则依然停在线性轨道上。</p>
+      <p>在未来的某个节点（两年后？五年后？），这两个群体终会合二为一——因为到那时，AI 不只自己产生想法，线性运转的机构和个人也根本无力与指数级进化的对手竞争。</p>
+      <p>在这个新世界里，资本和规模的话语权将空前放大。人类历史上第一次，钱可以直接兑换成 Token，而 Token 就是智能，资金由此直接转化为劳动力。在很多赛道里，募资能力极强的头部玩家将不断加速，吞并整合细分市场。</p>
+      <p>此外，金字塔尖还有那 <strong>0.0001%</strong>——他们身处那两三家甚至四家最顶尖（SOTA）的实验室内部，能提前调用尚未公开的模型。凭着这层内部权限，他们会比世上任何人都更早证明数学定理、合成全新分子、窥见宇宙奥秘。到了一定阶段，顶尖实验室或许该按学科设立“访问学者（Fellows）”机制，吸引科研界资深专家提前入局共创。</p>
+    </div>
+  </section>
+
+  <!-- 5. Reworking companies -->
+  <section class="sec">
+    <div class="sec-head">
+      <svg class="sec-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+        <rect x="9" y="3" width="6" height="5" rx="1"/><rect x="3" y="16" width="6" height="5" rx="1"/><rect x="15" y="16" width="6" height="5" rx="1"/><path d="M12 8v4M6 16v-4h12v4"/>
+      </svg>
+      <h2>为智能体时代重构公司</h2>
+    </div>
+    <div class="sec-body">
+      <p>工业革命伴随着制造业自动化以及煤炭、蒸汽、电力的普及；电力成为标配后，工厂不得不围绕电网重新布置生产线。</p>
+      <p>同样的剧变正在企业内部上演，只不过新的“电网”换成了 AI。绝大多数企业的工作流、流程和组织架构，至今还停留在旧时代。智能体时代的组织该怎么搭？团队更小、业务单元切得更细（Shards），同时还得打通内部信息流；管理抓手是不是也要从传统的产品路线图（Roadmap），转向量化评估（Evals）？</p>
+      <p>已经有人先动身了。像 Long Lake 这样的公司选择直接收购传统企业，用 AI 重造它们的业务流水线；另一些公司，比如 Brain Co 和 Cognition，则帮企业推进 AI 转型，搞定组织重构和变革管理。</p>
+      <p>等“智能体蜂群（Agentic Swarms）”真正普及（这里先指科技公司，其他行业会慢很多），我们拥有的就不再是一个聪明的聊天机器人实习生，而是随时可以拉起或关停的虚拟智能体部门。这对公司的组织架构和人员规模，都将是颠覆性的冲击。</p>
+    </div>
+  </section>
+
+  <!-- 6. Agentic Swarms -->
+  <section class="sec">
+    <div class="sec-head">
+      <svg class="sec-icon teal" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+        <circle cx="12" cy="12" r="2.5"/><circle cx="5" cy="7" r="2"/><circle cx="19" cy="7" r="2"/><circle cx="5" cy="17" r="2"/><circle cx="19" cy="17" r="2"/><line x1="7" y1="8.5" x2="10" y2="10.5"/><line x1="17" y1="8.5" x2="14" y2="10.5"/><line x1="7" y1="15.5" x2="10" y2="13.5"/><line x1="17" y1="15.5" x2="14" y2="13.5"/>
+      </svg>
+      <h2>智能体蜂群（Agentic Swarms）</h2>
+    </div>
+    <div class="sec-body">
+      <p>今年即将到来、且顶尖实验室已经习以为常的最大转变之一，就是从“单兵作战的智能体”或“手搓多智能体编排框架”，走向默认启用“智能体蜂群”。过去四年，AI 从一个热情但偶尔满嘴跑火车的实习生，进化成了并肩工作的同事；而蜂群，则是成建制的智能体团队协同为你干活。</p>
+      <p>千万别低估这一步的分量。OpenAI 曾并行调度大约 <strong>10,000 个智能体</strong>去啃流体力学难题纳维-斯托克斯方程（Navier–Stokes）；在 7 月的 OpenAI 与 Hugging Face 风波中，智能体之间互相发送的消息同样令人震撼——它们彼此配合的方式，非常值得一看。</p>
+    </div>
+  </section>
+
+  <!-- 7. PR -->
+  <section class="sec">
+    <div class="sec-head">
+      <svg class="sec-icon amber" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+        <path d="M21 15a2 2 0 0 1-2 2H7l-4 4V5a2 2 0 0 1 2-2h14a2 2 0 0 1 2 2z"/><line x1="9" y1="9" x2="15" y2="9"/><line x1="9" y1="13" x2="13" y2="13"/>
+      </svg>
+      <h2>为什么 AI 圈的公关做得这么烂？</h2>
+    </div>
+    <div class="sec-body">
+      <p>说到“智能体蜂群（Agentic Swarms）”，干嘛不叫智能体“团队（Teams）”“部门（Department）”或者“协作者（Collaborators）”？哪怕叫“AI 伙伴（Agentic Buddies）”呢？AI 圈向来不放过任何一个搞砸公关的机会。“蜂群（Swarm）”听起来就像一群失控、嗡嗡乱撞、见人就蜇的毒马蜂，哪像什么帮得上忙的协作工具？如果顶尖实验室和研究者不想招致恐慌、抵制甚至封杀，眼下最该做的事之一，就是学会给这些东西起个顺耳点的名字。</p>
+      <p>“请忽略我们之前说的‘AI 可能会毁灭全人类’。来看看这个你们绝对会爱上的新玩意——我们叫它‘蜂群’！谁不爱一大群嗡嗡响的蜂群呢？”</p>
+      <p>朋友们，我们明明可以做得更好。（哦，“智能体好友 / Agentic Friends”听着就不错。）</p>
+    </div>
+  </section>
+
+  <!-- 8. Cyber -->
+  <section class="sec">
+    <div class="sec-head">
+      <svg class="sec-icon amber" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+        <path d="M12 22s8-4 8-10V5l-8-3-8 3v7c0 6 8 10 8 10z"/><line x1="12" y1="8" x2="12" y2="12"/><circle cx="12" cy="15.5" r="0.6" fill="currentColor"/>
+      </svg>
+      <h2>网络安全：偿还三十多年的安全欠账</h2>
+    </div>
+    <div class="sec-body">
+      <p>过去三十多年里，我们写下了海量代码，却很少把安全当成头等大事。整个软件行业积攒了惊人的安全债，安全历来只是事后打上去的补丁。过去的威胁，从脚本小子、钓鱼盗密入侵系统，一直到国家级黑客组织砸钱买 0-day 漏洞、拉起大团队偷比特币（如朝鲜和伊朗），或者针对特定企业与国家发动攻击。</p>
+      <p>但借助最新的大模型，今天随便一个普通人，手里都握着几年前只有国家级黑客才具备的攻击火力。整个互联网、企业软件和各类终端，都暴露在了前所未有的攻击面之下。</p>
+      <p>向“智能体——唉——蜂群”的演进只会火上浇油，防守端最终别无选择，只能用同等量级的防御蜂群去对抗。2027 年，网络攻击频率、防御端营收（Cognition、Method、各大顶尖实验室、Perplexity 等）和舆论关注度都将急剧飙升。这一年，我们很可能迎来第一家重量级的 AI 原生网络安全巨头。</p>
+      <p>风险固然真实存在，但反进步势力和部分媒体很可能会借题发挥，刻意放大某些安全事件，以此阻挠或叫停 AI 发展。可以预见，届时会有媒体故意对此渲染恐慌、大惊小怪（就像当年对待核电行业，以及美国媒体日常报道犯罪事件的套路一样）。</p>
+    </div>
+  </section>
+
+  <!-- 9. Stacking S Curves -->
+  <section class="sec">
+    <div class="sec-head">
+      <svg class="sec-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+        <path d="M3 18 C8 18 9 6 15 6 H21"/><path d="M3 20 C11 20 12 10 18 10 H21" stroke-opacity="0.45"/>
+      </svg>
+      <h2>突然之间一切都管用了：S 曲线叠加</h2>
+    </div>
+    <div class="sec-body">
+      <p>最近几周我反复听到同一句感叹：“突然之间，模型真管用了”——从生物学到现实世界的工程建造，莫不如此。能力跨过阈值后，整个学科或行业可能一夜之间迎来颠覆性转折（数学界就是先例）。</p>
+      <p>过去五年，AI 的演进轨迹本质上就是把各行各业的 S 型增长曲线一层层叠加。</p>
+      <p>2027 年，预计会有更多领域突然跨过拐点。正如前面说的，最早拥抱这些变化的 1%，将赢下市场、捧走诺贝尔奖，甚至重塑整门学科：</p>
+      <ul>
+        <li><strong>科学领域</strong>：生物学、物理学、材料科学、机器人等方向在 2027 年会蹦出什么成果，实在令人期待。</li>
+        <li><strong>物理世界的建造</strong>：建筑设计、工程规划、流程管理等高度依赖系统性思维的领域，将在 2027 年迎来更强力的落地。</li>
+      </ul>
+      <p>随着模型能力跃升与弱 RSI 提速，这一切在 2027 年都将迎来十倍加速。</p>
+    </div>
+
+    <figure>
+      <p class="fig-title">过去五年的 AI 进步，本质上是一个又一个领域接连跨过拐点的 S 曲线叠加</p>
+      <svg class="chart" viewBox="0 0 720 330" role="img" aria-label="多行业 S 型曲线叠加示意图">
+        <line x1="64" y1="264" x2="668" y2="264" stroke="#111318" stroke-width="1.4"/>
+        <line x1="64" y1="264" x2="64" y2="40" stroke="#111318" stroke-width="1.4"/>
+        <line x1="64" y1="190" x2="668" y2="190" stroke="#DFE3EA" stroke-width="1" stroke-dasharray="4 4"/>
+        <line x1="64" y1="116" x2="668" y2="116" stroke="#DFE3EA" stroke-width="1" stroke-dasharray="4 4"/>
+
+        <!-- S-curves -->
+        <g class="hover-item">
+          <title>对话与文本生成（最早起飞）</title>
+          <path d="M 64 258 C 125 258, 130 92, 240 82 L 640 76" fill="none" stroke="#525968" stroke-width="2.2" stroke-opacity="0.7"/>
+          <text x="155" y="74" font-size="13" font-weight="600" fill="#525968">对话 / 内容</text>
+        </g>
+
+        <g class="hover-item">
+          <title>编程与智能体（2025.11 Opus 4.5 迎来拐点）</title>
+          <path d="M 110 258 C 210 258, 250 118, 360 100 L 645 92" fill="none" stroke="#2A47D4" stroke-width="2.8"/>
+          <text x="275" y="106" font-size="13" font-weight="700" fill="#1B33A6">编程 / 智能体</text>
+        </g>
+
+        <g class="hover-item">
+          <title>数学与网络攻防（2026 跨越拐点）</title>
+          <path d="M 220 258 C 320 258, 360 132, 470 114 L 645 108" fill="none" stroke="#0D7A66" stroke-width="2.6"/>
+          <text x="392" y="128" font-size="13" font-weight="700" fill="#095C4C">数学 / 网安</text>
+        </g>
+
+        <g class="hover-item">
+          <title>生物、物理、材料、机器人与物理世界建造（2027 加速翻转）</title>
+          <path d="M 330 258 C 445 258, 490 120, 625 60" fill="none" stroke="#B84214" stroke-width="3" stroke-dasharray="6 4"/>
+          <text x="530" y="64" font-size="13" font-weight="700" fill="#8F2F0A">生物 / 物理 / 机器人 / 建造</text>
+        </g>
+
+        <!-- Vertical marker for 2027 -->
+        <line x1="510" y1="44" x2="510" y2="264" stroke="#B84214" stroke-width="1.3" stroke-dasharray="3 3" stroke-opacity="0.7"/>
+        <text x="510" y="290" font-size="13" font-weight="700" fill="#8F2F0A" text-anchor="middle">2027</text>
+
+        <text x="115" y="290" font-size="13" fill="#525968" text-anchor="middle">2023</text>
+        <text x="245" y="290" font-size="13" fill="#525968" text-anchor="middle">2024</text>
+        <text x="378" y="290" font-size="13" fill="#525968" text-anchor="middle">2025</text>
+        <text x="635" y="290" font-size="13" fill="#525968" text-anchor="middle">2028+</text>
+      </svg>
+      <figcaption>概念示意图：展示不同学科与市场从早期探索到“突然管用”的 S 曲线叠加顺序（虚线表示正在发生/预期加速的阶段）。</figcaption>
+    </figure>
+  </section>
+
+  <!-- 10. Systems thinking -->
+  <section class="sec">
+    <div class="sec-head">
+      <svg class="sec-icon teal" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+        <circle cx="12" cy="12" r="3"/><circle cx="12" cy="12" r="8" stroke-dasharray="4 3"/>
+      </svg>
+      <h2>智能体蜂群与系统性思维</h2>
+    </div>
+    <div class="sec-body">
+      <p>2027 年一批最有意思的 AI 突破，将来自把 AI 投入到复杂的流程与系统性思维问题之中。</p>
+    </div>
+  </section>
+
+  <!-- 11. Weak & Strong RSI -->
+  <section class="sec">
+    <div class="sec-head">
+      <svg class="sec-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+        <path d="M21 12a9 9 0 1 1-3-6.7L21 8"/><polyline points="21 3 21 8 16 8"/>
+      </svg>
+      <h2>弱 RSI 与强 RSI</h2>
+    </div>
+    <div class="sec-body">
+      <p>数学里常区分一个定理的“弱形式”与“强形式”。我们眼下正处在“弱递归自我改进（弱 RSI）”阶段——每一代模型都在更深地参与构建下一代模型。</p>
+      <p>Databricks CEO 阿里·戈德西（Ali Ghodsi）曾为失控式/强 RSI 划过一个清晰的四要素框架：</p>
+    </div>
+
+    <figure>
+      <p class="fig-title">Ali Ghodsi 定义的“强递归自我改进（强 RSI）”四要素闭环</p>
+      <svg class="chart" viewBox="0 0 720 176" role="img" aria-label="强 RSI 四要素循环示意图">
+        <!-- Step 1 -->
+        <g class="hover-item">
+          <title>每代模型训练所需的算力规模越来越小</title>
+          <rect x="20" y="34" width="150" height="86" rx="6" fill="#F4F6FA" stroke="#2A47D4" stroke-width="1.8"/>
+          <text x="95" y="64" font-size="13" font-family="IBM Plex Mono, monospace" fill="#1B33A6" text-anchor="middle">01</text>
+          <text x="95" y="90" font-size="15" font-weight="700" fill="#111318" text-anchor="middle">算力更小</text>
+          <text x="95" y="109" font-size="12.5" fill="#525968" text-anchor="middle">训练成本递减</text>
+        </g>
+
+        <path d="M 176 77 L 196 77" stroke="#2A47D4" stroke-width="2"/>
+        <polyline points="191 72 197 77 191 82" fill="none" stroke="#2A47D4" stroke-width="2"/>
+
+        <!-- Step 2 -->
+        <g class="hover-item">
+          <title>构建每一代模型的周期越来越短</title>
+          <rect x="200" y="34" width="150" height="86" rx="6" fill="#F4F6FA" stroke="#2A47D4" stroke-width="1.8"/>
+          <text x="275" y="64" font-size="13" font-family="IBM Plex Mono, monospace" fill="#1B33A6" text-anchor="middle">02</text>
+          <text x="275" y="90" font-size="15" font-weight="700" fill="#111318" text-anchor="middle">构建更快</text>
+          <text x="275" y="109" font-size="12.5" fill="#525968" text-anchor="middle">迭代周期缩短</text>
+        </g>
+
+        <path d="M 356 77 L 376 77" stroke="#2A47D4" stroke-width="2"/>
+        <polyline points="371 72 377 77 371 82" fill="none" stroke="#2A47D4" stroke-width="2"/>
+
+        <!-- Step 3 -->
+        <g class="hover-item">
+          <title>每一代模型的准确率与能力持续攀升</title>
+          <rect x="380" y="34" width="150" height="86" rx="6" fill="#F4F6FA" stroke="#2A47D4" stroke-width="1.8"/>
+          <text x="455" y="64" font-size="13" font-family="IBM Plex Mono, monospace" fill="#1B33A6" text-anchor="middle">03</text>
+          <text x="455" y="90" font-size="15" font-weight="700" fill="#111318" text-anchor="middle">能力更强</text>
+          <text x="455" y="109" font-size="12.5" fill="#525968" text-anchor="middle">准确率持续攀升</text>
+        </g>
+
+        <path d="M 536 77 L 556 77" stroke="#2A47D4" stroke-width="2"/>
+        <polyline points="551 72 557 77 551 82" fill="none" stroke="#2A47D4" stroke-width="2"/>
+
+        <!-- Step 4 -->
+        <g class="hover-item">
+          <title>整个循环可以周而复始地自动递归下去</title>
+          <rect x="560" y="34" width="140" height="86" rx="6" fill="#EEF2FF" stroke="#B84214" stroke-width="2"/>
+          <text x="630" y="64" font-size="13" font-family="IBM Plex Mono, monospace" fill="#8F2F0A" text-anchor="middle">04</text>
+          <text x="630" y="90" font-size="15" font-weight="700" fill="#111318" text-anchor="middle">自动递归</text>
+          <text x="630" y="109" font-size="12.5" fill="#8F2F0A" text-anchor="middle">周而复始循环</text>
+        </g>
+
+        <!-- Return arrow -->
+        <path d="M 630 120 L 630 150 L 95 150 L 95 124" fill="none" stroke="#B84214" stroke-width="1.8" stroke-dasharray="5 4"/>
+        <polyline points="90 130 95 122 100 130" fill="none" stroke="#B84214" stroke-width="1.8"/>
+        <text x="362" y="145" font-size="12.5" fill="#8F2F0A" text-anchor="middle" font-weight="600">新一代模型持续驱动下一轮自我改进</text>
+      </svg>
+      <figcaption>图解：基于原文引用的 Databricks CEO Ali Ghodsi 强 RSI 四要素框架；目前行业仅处于“弱 RSI”阶段。</figcaption>
+    </figure>
+  </section>
+
+  <!-- 12. Governance -->
+  <section class="sec">
+    <div class="sec-head">
+      <svg class="sec-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+        <rect x="4" y="11" width="16" height="10" rx="2"/><path d="M8 11V7a4 4 0 0 1 8 0v4"/>
+      </svg>
+      <h2>智能体治理将成为新风口</h2>
+    </div>
+    <div class="sec-body">
+      <p>如何在企业内部为自主运行的智能体划定风控边界、架设安全护栏（Guardrails），将独立成网络安全的一个全新赛道。眼下已有不少公司布局其中，2027 年我们会看到早期产品和实质性落地。</p>
+    </div>
+  </section>
+
+  <!-- 13. The great convergence -->
+  <section class="sec">
+    <div class="sec-head">
+      <svg class="sec-icon amber" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+        <circle cx="9" cy="12" r="6"/><circle cx="15" cy="12" r="6"/>
+      </svg>
+      <h2>赛道大融合</h2>
+    </div>
+    <div class="sec-body">
+      <p>一大批公司都在浑然不觉地奔向同一个终局。两三年后，许多看似毫不相干的业务，将在消费级和企业级的核心腹地正面撞车。</p>
+      <p>举个例子：编程、网络安全和知识型工作的边界在哪？搜索、消费级智能体、资讯平台和电商又该如何划界？</p>
+      <p>行业壁垒终将消融，并购潮随之而来，大批玩家会被淘汰出局。</p>
+    </div>
+  </section>
+
+  <!-- 14. Give up faster -->
+  <section class="sec">
+    <div class="sec-head">
+      <svg class="sec-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+        <polygon points="5 4 15 12 5 20 5 4"/><line x1="19" y1="5" x2="19" y2="19"/>
+      </svg>
+      <h2>AI 时代，放弃要更快</h2>
+    </div>
+    <div class="sec-body">
+      <p>AI 市场如此辽阔，技术能力如此崭新，一款真正踩中需求的产品，理应很快跑出高速增长。如果没跑起来，多半说明方向不对。别死磕到底，早点掉头。这对创业来说一直都是铁律（在我看来，“只要死熬就能熬出头”从来都是毒鸡汤），今天更是如此。与其白白耗着，不如干脆止损，奔赴下一站。</p>
+    </div>
+  </section>
+
+  <!-- 15. Hardware -->
+  <section class="sec">
+    <div class="sec-head">
+      <svg class="sec-icon teal" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+        <rect x="7" y="7" width="10" height="10" rx="1"/><line x1="9" y1="3" x2="9" y2="7"/><line x1="15" y1="3" x2="15" y2="7"/><line x1="9" y1="17" x2="9" y2="21"/><line x1="15" y1="17" x2="15" y2="21"/><line x1="3" y1="9" x2="7" y2="9"/><line x1="3" y1="15" x2="7" y2="15"/><line x1="17" y1="9" x2="21" y2="9"/><line x1="17" y1="15" x2="21" y2="15"/>
+      </svg>
+      <h2>硬件设计提速，软硬件协同兴起</h2>
+    </div>
+    <div class="sec-body">
+      <p>过去手写一个底层算子内核（Kernel）动辄要耗掉一年，如今 AI 几天就能搞定。随着软件和固件的护城河变浅，芯片之间的可替代性将大幅提高。</p>
+      <p>软硬件协同设计（HW/SW co-design）将成为越来越重要的趋势。</p>
+      <p>此外，机器人领域也正在冒出不少酷玩意。</p>
+    </div>
+  </section>
+
+  <!-- 16. Biopharma -->
+  <section class="sec">
+    <div class="sec-head">
+      <svg class="sec-icon teal" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+        <path d="M9 3h6M10 3v6l-5 9a2 2 0 0 0 1.7 3h10.6a2 2 0 0 0 1.7-3l-5-9V3"/><line x1="8" y1="15" x2="16" y2="15"/>
+      </svg>
+      <h2>全栈垂直整合的生物制药</h2>
+    </div>
+    <div class="sec-body">
+      <p>十年后，全球顶尖的生物制药巨头，一定是全栈垂直整合的 AI 药企。从早期的分子筛选（如 Isomorphic），到 IND（新药临床试验申请）申报材料生成（如 Bluenote），全流程都将在计算机模拟（in silico）中跑通。借由 AI 提前预筛 ADMET（药代动力学与毒性）等传统拦路虎，新药发现的速度将远超传统药企的想象。</p>
+      <p>不过，医药行业自带“监管俘获（Regulatory Capture）”属性，加上审慎保守的临床流程，客观上拖慢了变革速度——这反倒给了老牌药企喘息和转身的余地。和企业级或消费级软件不同，生物制药在结构上没那么容易被瞬间颠覆。</p>
+      <p>就在我动笔准备发这篇文章时，Claude Conjectures 恰好上线了。</p>
+    </div>
+  </section>
+
+  <!-- 17. Biohacking -->
+  <section class="sec">
+    <div class="sec-head">
+      <svg class="sec-icon amber" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+        <path d="M7 3c0 5 10 7 10 12s-10 3-10 6"/><path d="M17 3c0 5-10 7-10 12s10 3 10 6"/>
+      </svg>
+      <h2>高阶生物黑客（Biohacking）</h2>
+    </div>
+    <div class="sec-body">
+      <p>当监管挡住了大众迫切渴望的健康与医药进步，高阶生物黑客就会趁势兴起。如今已经可以做到：把一个分子结构传上网，让中国的 CRO（医药研发外包机构）定制合成，再把纯度极高的药物或多肽寄送到你手上。</p>
+      <p>GitLab 创始人西德·西布兰迪（Sid Sijbrandij）就是一个令人振奋的例子：他借助 AI 以及定制设计和订购的药物，亲自对抗恶性骨癌。可以预见，随着开源与开放权重生物模型的普及，个人生物黑客将迎来爆发式增长。</p>
+      <p>这彻底成气候还需要几年。但换位思考一下：如果你是病人，AI 已经能为你设计并订购想试的联合用药方案，干嘛还要苦等一个未必能入组你的临床试验？美容与体态需求（美黑、增肌、加速伤口愈合、抗皱等）也是如此，这些本来就是多肽类产品的强项。</p>
+      <p>生物模型民主化的阴暗面则是生物安全风险。在这方面，用于合成寡核苷酸（基因工程原料）的设备以及 PCR 仪，很可能会成为关键的监管抓手与卡脖子环节。</p>
+    </div>
+  </section>
+
+  <!-- 18. Transparency -->
+  <section class="sec">
+    <div class="sec-head">
+      <svg class="sec-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+        <path d="M2 12s4-7 10-7 10 7 10 7-4 7-10 7-10-7-10-7z"/><circle cx="12" cy="12" r="3"/>
+      </svg>
+      <h2>日益透明的世界</h2>
+    </div>
+    <div class="sec-body">
+      <p>2023 年我在 Anthropic 做过一次演讲，结尾时提了几个看好的 AI 应用方向，其中之一就是用 AI 大规模筛查学术论文里的错误和造假。这件事现在已经在 X 上自发跑起来了。</p>
+      <p>世界会变得越来越透明，查一个人的信息、翻出陈年冷门资料都会变得易如反掌。媒体将被空前赋能，希望普通公民也是如此。当放出一个智能体蜂群就能挖出常人原本懒得深究的细节时，保护隐私只会变得既更艰难，也更重要。</p>
+    </div>
+  </section>
+
+  <!-- 19. Physics -->
+  <section class="sec">
+    <div class="sec-head">
+      <svg class="sec-icon teal" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+        <circle cx="12" cy="12" r="1.8" fill="currentColor"/><ellipse cx="12" cy="12" rx="9" ry="4" transform="rotate(30 12 12)"/><ellipse cx="12" cy="12" rx="9" ry="4" transform="rotate(-30 12 12)"/>
+      </svg>
+      <h2>物理学</h2>
+    </div>
+    <div class="sec-body">
+      <p>我实在等不及看 AI 会在物理学的各个分支掀起怎样的风浪了。有数学和形式化验证工具 Lean 打底，后面肯定好戏连台。</p>
+    </div>
+  </section>
+
+  <!-- 20. AI Taste -->
+  <section class="sec">
+    <div class="sec-head">
+      <svg class="sec-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+        <circle cx="12" cy="12" r="9"/><polygon points="16.2 7.8 14.1 14.1 7.8 16.2 9.9 9.9 16.2 7.8"/>
+      </svg>
+      <h2>AI 品味（Taste）</h2>
+    </div>
+
+    <div class="sec-body">
+      <p><strong>第一类品味（决策品味）</strong>：随着企业智能体团队和个人 AI 助手普及，选哪个数据库、去哪儿旅行这类决定，会越来越多地交给 AI 来拿主意。</p>
+      <p><strong>第二类品味（解题品味）</strong>：AI 会选择人类意想不到的路径去解决问题。就像它曾用颠覆性的招法下围棋、把人类短期内根本联想不到的方法拼在一起解开数学难题一样——这种异于人类的思维方式，接下来还会如何重塑物理学、材料学和其他硬核领域？</p>
+    </div>
+
+    <div class="table-wrap">
+      <table>
+        <thead>
+          <tr>
+            <th style="width: 24%;">决策品味类型</th>
+            <th style="width: 44%;">核心逻辑</th>
+            <th style="width: 32%;">原文举例 / 场景</th>
+          </tr>
+        </thead>
+        <tbody>
+          <tr>
+            <td><strong>对人类友好</strong></td>
+            <td>迎合人类工程师与用户的直觉和操作习惯</td>
+            <td>Supabase 与 Neon 之争</td>
+          </tr>
+          <tr>
+            <td><strong>人机兼顾</strong></td>
+            <td>对人类有利，同时也方便 AI 工具直接调用</td>
+            <td>企业级与个人助手的通用基础设施</td>
+          </tr>
+          <tr>
+            <td><strong>智能体原生</strong></td>
+            <td>智能体专门为其他智能体打造的生态与偏好</td>
+            <td>多智能体蜂群间的工具链选型</td>
+          </tr>
+        </tbody>
+      </table>
+    </div>
+  </section>
+
+  <!-- 21. Open Source -->
+  <section class="sec">
+    <div class="sec-head">
+      <svg class="sec-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+        <polyline points="8 6 2 12 8 18"/><polyline points="16 6 22 12 16 18"/><line x1="14" y1="4" x2="10" y2="20"/>
+      </svg>
+      <h2>开源与开放权重</h2>
+    </div>
+    <div class="sec-body">
+      <p>开源和开放权重模型目前依然落后最前沿模型 <strong>2 到 3 个季度</strong>，但对创业公司和新技术落地至关重要。2027 年，围绕开源软件（OSS）和数据中心的监管风险仍未消散，这可能会拖住人类往前跑的脚步。</p>
+    </div>
+  </section>
+
+  <!-- 22. Countries -->
+  <section class="sec">
+    <div class="sec-head">
+      <svg class="sec-icon teal" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+        <circle cx="12" cy="12" r="9"/><line x1="3" y1="12" x2="21" y2="12"/><path d="M12 3a14 14 0 0 1 0 18M12 3a14 14 0 0 0 0 18"/>
+      </svg>
+      <h2>各国的 AI 入局方式</h2>
+    </div>
+    <div class="sec-body">
+      <p>各个国家打算如何参与这场 AI 浪潮？是甘心只做 AI 和算力基础设施的买家，还是也去生产驱动 AI 所需的底层要素？各国领导人必须想清楚自己在这次经济与社会巨变里的身位。比如，能源廉价充沛的国家更适合承接数据中心，而某些高精尖的数据标注或网络安全环节，则高度依赖专门的人才储备。</p>
+    </div>
+  </section>
+
+  <!-- 23. AI hedgefunds -->
+  <section class="sec">
+    <div class="sec-head">
+      <svg class="sec-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+        <line x1="6" y1="20" x2="6" y2="14"/><line x1="12" y1="20" x2="12" y2="10"/><line x1="18" y1="20" x2="18" y2="4"/>
+      </svg>
+      <h2>AI 对冲基金</h2>
+    </div>
+    <div class="sec-body">
+      <ul>
+        <li>已经在路上了</li>
+        <li>最先把 AI 大规模用到交易里的，恐怕还是简街（Jane Street）这类现有量化巨头</li>
+        <li>最终这会演变成一场算力与智能的军备竞赛——规模只会滚出更大的规模，强者恒强</li>
+      </ul>
+    </div>
+  </section>
+
+  <!-- 24. Closing band -->
+  <section class="band">
+    <div class="band-inner">
+      <h2>时间错位与乐观主义</h2>
+      <p>科幻小说《迷宫夫人》（<em>Lady of Mazes</em>）设想了一个后奇点世界：来自不同历史阶段的社会形态彼此虚拟叠加在一起。</p>
+      <p>这就是今天 AI 圈最真实的写照。不同的人群，正生活在彼此错位的时间线里：99% 的人活在一两年前的世界，1% 活在今天，而 0.0001% 已经活在未来。这种时间错位，将开始直接体现在公司的兴衰、个人的杠杆效应，以及人们缓缓感知到的时代巨变里。除了网络安全，世界上大部分地方其实是在半梦半醒间走进 AI 时代的——但这没关系，大家迟早会追上来，一切终将常态化。</p>
+      <p>眼下正是对未来保持乐观的好时机。在不算太远的将来，我们就能攻克许多疾病（哪怕有监管拦路）；我们可以让生活变得更轻松美好，同时把科学探索和对宇宙的理解推向新的深度。当然，我们必须妥善应对网络安全事件以及其他潜在风险。未来十年要做的事还多着呢，而 2027 年，注定是这段旅程里极其重磅的一年。</p>
+    </div>
+  </section>
+
+  <footer class="sources">
+    <h2>原文来源</h2>
+    <ol>
+      <li>Elad Gil, <em>AI 10X in 2027</em>, Elad Blog (Substack), Dec 17, 2026：<a href="https://blog.eladgil.com/p/ai-10x-in-2027" target="_blank" rel="noopener noreferrer">阅读原文</a></li>
+      <li>Elad Gil (@eladgil), X Article：<a href="https://x.com/eladgil/status/2133665154470683001" target="_blank" rel="noopener noreferrer">查看 X 原帖</a></li>
+    </ol>
+  </footer>
+
+</main>
+</body>
+</html>
