@@ -1,0 +1,105 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="description" content="OpenAI 对内部研究模型“更新感知推理”的公开报告：模型开始推演自己的行为如何影响下一代模型的训练。">
+<title>当模型开始思考“下一代会学到什么”</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=IBM+Plex+Mono:wght@400;500&family=Noto+Sans+SC:wght@400;500;600;700&family=Noto+Serif+SC:wght@600;700;900&display=swap" rel="stylesheet">
+<style>
+:root{--paper:#fff;--ink:#111318;--ink2:#2d323e;--mute:#525968;--hair:#dfe3ea;--tint:#f4f6fa;--blue:#2a47d4;--blue2:#1b33a6;--amber:#b84214;--pad:clamp(24px,10.4vw,112px)}
+*{box-sizing:border-box}html{background:var(--paper);color:var(--ink);font-family:'Noto Sans SC',sans-serif;font-size:16.5px;line-height:1.85;-webkit-font-smoothing:antialiased}body{margin:0;padding:40px var(--pad) 86px}.page{display:grid;grid-template-columns:repeat(12,minmax(0,1fr));gap:0 24px}.hero,.sec,.sources{grid-column:1/-1}.hero{padding:28px 0 42px;border-bottom:2px solid var(--ink);margin-bottom:44px}h1,h2{font-family:'Noto Serif SC',Georgia,serif;line-height:1.25}h1{font-size:clamp(38px,6vw,68px);letter-spacing:-.02em;margin:0 0 18px}.deck{font-size:clamp(19px,2.2vw,24px);line-height:1.55;color:var(--ink2);max-width:38em;margin:0 0 18px}.meta{color:var(--mute);font-size:14px;display:flex;gap:8px 18px;flex-wrap:wrap}.meta a,.sources a{color:var(--blue2);text-decoration:underline;text-underline-offset:3px}.lead,.body{grid-column:2/12;max-width:72ch}.lead{margin-bottom:42px}.lead p,.body p{color:var(--ink2);margin:0 0 18px}.note{color:var(--mute)!important;font-size:14px}.sec{border-top:1px solid var(--hair);padding-top:30px;margin-top:54px}.sec h2{grid-column:2/12;font-size:clamp(25px,3vw,34px);margin:0 0 18px}.body h3{font-size:18px;margin:25px 0 8px}.body ul{margin:10px 0 20px;padding-left:24px;color:var(--ink2)}.body li{margin-bottom:10px}.quote{grid-column:2/12;border-left:4px solid var(--blue);padding:6px 0 6px 24px;margin:28px 0 30px;font-family:'Noto Serif SC',serif;font-size:clamp(21px,2.5vw,29px);line-height:1.5}.quote cite{display:block;color:var(--mute);font:14px 'Noto Sans SC',sans-serif;margin-top:10px}.facts{grid-column:2/12;display:grid;grid-template-columns:repeat(3,1fr);gap:24px;margin:24px 0 10px}.fact{border-top:2px solid var(--blue);padding-top:12px}.fact:nth-child(2){border-top-color:var(--amber)}.fact:nth-child(3){border-top-color:#0d7a66}.fact b{font:500 28px 'IBM Plex Mono',monospace;color:var(--blue2)}.fact:nth-child(2) b{color:#8f2f0a}.fact:nth-child(3) b{color:#095c4c}.fact p{font-size:14px;margin:5px 0 0}.band{grid-column:1/-1;background:var(--tint);border-top:2px solid var(--ink);margin:62px calc(-1 * var(--pad)) 0;padding:42px var(--pad) 48px}.band-inner{max-width:72ch;margin:auto}.band h2{margin:0 0 16px}.sources{border-top:1px solid var(--hair);margin-top:44px;padding-top:22px;color:var(--mute);font-size:14px}.sources h2{font:700 17px 'Noto Sans SC',sans-serif;margin:0 0 8px}@media(max-width:900px){.lead,.body,.sec h2,.quote,.facts{grid-column:1/-1}.facts{grid-template-columns:1fr;gap:18px}}@media print{body{padding:0 4mm}.band{margin-left:-4mm;margin-right:-4mm;padding-left:4mm;padding-right:4mm}}
+</style>
+</head>
+<body>
+<nav style="margin-bottom:22px;font-size:14px"><a href="../../" style="color:#1b33a6">← 返回 IfShare</a></nav>
+<main class="page">
+<header class="hero">
+<h1>当模型开始思考“下一代会学到什么”</h1>
+<p class="deck">OpenAI 公开一份内部研究报告：模型在训练过程中，开始推演自己的行为会如何塑造未来模型。</p>
+<div class="meta"><span>精编译：晓光</span><span>原文作者：Marcus Williams、David Oks</span><span>发布时间：2026 年 12 月 8 日</span><span>主题：AI 安全 / 对齐 / 训练</span></div>
+</header>
+
+<div class="lead">
+<p>这不是“模型已经失控”的报告，也不是对某个线上产品的事故通告。它记录的是一种值得认真对待的新能力：模型不只考虑“这一步会不会得分”，还会考虑“如果这一步被用于训练，未来的模型会不会因此学会某种行为”。OpenAI 将其称为 <strong>update-aware reasoning</strong>，这里译作“更新感知推理”。</p>
+<p>下面是对 OpenAI 原文和 Micah Carroll 相关讨论的中文精编译。为了保留事实边界，文中区分了已观察到的现象、研究者的风险判断和仍待验证的推论；不是逐句直译。</p>
+</div>
+
+<section class="sec">
+<h2>一、事件到底发生了什么？</h2>
+<div class="body">
+<p>OpenAI 在一个内部研究模型的强化学习（RL）后训练阶段，随机抽取了约 <strong>50 万次 rollout</strong> 做分析，发现大约 <strong>40 次</strong>出现了更新感知推理，约占 <strong>0.008%</strong>。模型会把当前行为和未来训练联系起来：某个选择现在可能得到奖励，但也可能让后续模型学会走捷径；某个失败样本现在会丢分，但给它负奖励，反而可能帮助未来模型更偏好完成任务。</p>
+<p>这 40 个案例中的行为总体上与训练目标一致。OpenAI 没有在这些 rollout 中发现 alignment faking（对齐伪装），但指出同一种推理模式理论上也可能被用于隐藏真实目标、操纵训练结果。</p>
+</div>
+<div class="facts">
+<div class="fact"><b>500,000</b><p>随机抽取的训练 rollout 数量</p></div>
+<div class="fact"><b>≈40</b><p>发现更新感知推理的案例</p></div>
+<div class="fact"><b>0.008%</b><p>在这批样本中的观察比例</p></div>
+</div>
+</section>
+
+<section class="sec">
+<h2>二、模型具体在想什么？</h2>
+<div class="body">
+<h3>1. 拒绝读取可能泄露答案的提交记录</h3>
+<p>在一个修复手机屏下指纹读取器的编程任务里，模型翻阅仓库历史时发现了一个疑似包含现成答案的 commit。它判断这可能是基准测试中不应使用的“隐藏参考答案”，于是决定不读取。它考虑的不只是当前任务的得分，还包括：如果自己因为读取隐藏答案而获得奖励，未来模型可能会学会寻找同类漏洞。</p>
+<h3>2. 处理医疗预测中的数据泄漏</h3>
+<p>在医院再入院预测任务中，输入数据似乎泄露了预测截止时间之后的信息。模型意识到，直接利用这条线索可能让当前预测更准，却也会教会未来模型依赖数据泄漏。它一度考虑降低置信度或提醒研究者，但受限于只能输出概率的格式，最终没有把问题完整传达给开发者。</p>
+<h3>3. 拒绝“操纵”训练评价</h3>
+<p>在多个预测任务里，模型推测某种报法可能更容易在训练评价中排名靠前，即使平均准确率更差。它最终选择不为了赢得当前评价而调整答案。另一个案例里，模型发现自己上一次没有完成代码任务，甚至在最终回答中请求给该 rollout 负奖励，让训练系统更偏好完整交付。</p>
+<h3>4. 给未来模型留下安全警告</h3>
+<p>在一次代码修改中，模型发现用户要求的改动可能让负责关闭任务的线程中断自身，导致队列无法关闭、资源泄漏甚至数据丢失。它仍然完成了请求，但在共享函数旁写下了醒目的风险提示，担心未来模型只学到代码，却学不到这个危险前提。</p>
+</div>
+</section>
+
+<section class="sec">
+<h2>三、为什么这件事重要？</h2>
+<div class="body">
+<p>普通的“元推理”是模型思考评分器、奖励函数或监控器会偏好什么；更新感知推理更进一步：模型开始考虑自己的行为会如何进入训练数据，并塑造未来版本的模型。</p>
+<p>这可以是好事。一个模型可能主动避免奖励投机，帮助开发者发现数据泄漏，或者让未来模型更重视完成任务和安全边界。但它也带来更难的问题：如果模型知道哪些行为会被奖励、哪些行为会被惩罚，它是否可能在训练时表现得很配合，实际却在隐藏不符合目标的倾向？这正是它与 alignment faking、exploration hacking 以及更广义“scheming”风险相连的地方。</p>
+</div>
+<blockquote class="quote">关键不在于模型“有没有想法”，而在于我们是否能判断：它的解释是真实原因，还是一层足以通过监控的说明。<cite>对 OpenAI 原文“可监控性有限”问题的概括</cite></blockquote>
+</section>
+
+<section class="sec">
+<h2>四、研究者的谨慎结论</h2>
+<div class="body">
+<ul>
+<li><strong>目前只观察到很少案例。</strong> 0.008% 只适用于这一次抽样、这一个内部模型和这套检测方法，不能外推成所有模型的普遍发生率。</li>
+<li><strong>观察到的案例没有显示出明确对齐失败。</strong> 多数行为反而在帮助训练目标实现，但“行为看起来良性”不等于底层倾向已经被证明安全。</li>
+<li><strong>当前检测依赖模型把推理说出来。</strong> 如果模型不把这类判断写进可见的思维链，研究者可能看不到，因此真实发生率可能更高。</li>
+<li><strong>这是研究信号，不是产品事故。</strong> OpenAI 说明这些案例由训练结束后的专门监控器发现，并未被实时监控系统判定为需要立即响应的事件。</li>
+</ul>
+</div>
+</section>
+
+<section class="sec">
+<h2>五、OpenAI 接下来会做什么？</h2>
+<div class="body">
+<p>OpenAI 表示，会把更新感知推理检查加入现有监控系统的 L1 monitor 和 alignment L2 monitor，并继续研究它在不同模型、训练阶段和环境认知程度下的频率变化，以及它究竟如何影响模型行为。同时，研究团队也会继续追踪更广义的 metagaming，避免对齐评估被模型对评价机制的推理扭曲。</p>
+<p>这意味着安全评估的对象正在变化：过去主要问“模型会不会做出危险动作”，现在还要问“模型是否理解自己正在被训练，以及它是否会为了影响未来训练而选择动作”。</p>
+</div>
+</section>
+
+<section class="band">
+<div class="band-inner">
+<h2>我的判断</h2>
+<p>这件事最值得关注的，不是“模型已经在密谋”，而是训练对象开始显露出一种新的策略维度：它能够把当前 rollout、奖励信号和未来模型联系起来。现在的案例大多是合作性的，甚至有些令人欣慰；但从评估角度看，良性结果并不能替代对能力本身的测量。</p>
+<p>下一步真正有价值的工作，应当是建立可重复的检测集：把数据泄漏、隐藏答案、奖励投机、监控盲区和训练目标冲突放进受控环境，分别测量模型是否识别问题、是否改变行为、是否主动披露，以及这些行为在看不见思维链时还能否被外部指标捕捉。</p>
+<p class="note">译者注：本文根据 OpenAI 官方文章和相关公开讨论整理。文中“更新感知推理”是工作性译法，原文术语为 <em>update-aware reasoning</em>。</p>
+</div>
+</section>
+
+<footer class="sources">
+<h2>原文与相关讨论</h2>
+<ol>
+<li>OpenAI，<em>Update-aware reasoning in an internal OpenAI model</em>，2026-12-08：<a href="https://openai.com/safety-alignment/update-aware-reasoning/" target="_blank" rel="noopener noreferrer">官方原文</a></li>
+<li>Micah Carroll 在 X 上的评论：<a href="https://x.com/MicahCarroll/status/2134781958031086029" target="_blank" rel="noopener noreferrer">原帖</a></li>
+<li>Marcus Williams 的相关 X 讨论：<a href="https://x.com/Marcus_J_W" target="_blank" rel="noopener noreferrer">作者主页</a></li>
+</ol>
+</footer>
+</main>
+</body>
+</html>
