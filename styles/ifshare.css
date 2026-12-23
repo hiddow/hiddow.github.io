@@ -44,7 +44,7 @@ h1,h2,h3,h4{color:var(--ink);text-wrap:pretty}h1,h2{font-family:var(--serif)}
 .reader .page{width:min(var(--reading),calc(100% - var(--gutter)*2));margin:0 auto;padding-top:64px;font:19px/1.92 var(--serif);color:var(--ink2);overflow-wrap:break-word}
 .reader .page *{min-width:0}
 .reader .hero{padding:0 0 26px;margin:0 0 24px;border-bottom:1px solid var(--hair)}
-.reader h1{margin:0 0 17px;font-size:clamp(34px,5vw,48px);font-weight:700;line-height:1.23;letter-spacing:-.023em}
+.reader h1{text-wrap:balance;margin:0 0 17px;font-size:clamp(34px,5vw,48px);font-weight:700;line-height:1.23;letter-spacing:-.023em}
 .reader .deck{margin:0 0 22px;font:400 clamp(18px,2.1vw,21px)/1.65 var(--ui);color:var(--mute)}
 .reader .meta{display:flex;align-items:baseline;flex-wrap:wrap;gap:6px 16px;font:14px/1.65 var(--ui);color:var(--mute)}
 .reader .meta strong{font-weight:650}.reader .meta a,.reader .sources a,.contents a{color:var(--accent-text)}
