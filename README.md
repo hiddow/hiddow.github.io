@@ -13,4 +13,5 @@ npm run prepare:pages
 
 - 首页版式：`blog/src/pages/index.astro`
 - 新文章：将独立的 `index.html` 放入 `blog/public/posts/<slug>/`，并在 `blog/src/lib/articles.mjs` 添加索引。首页与 RSS 共用该索引。
+- 《当模型开始思考“下一代会学到什么”》正文维护在 `blog/public/update-aware-reasoning/index.html`；完整构建会生成两个旧地址的兼容副本。
 - 此次保留 AI 文章的独立版式。2016 年的旧博客可通过 Git 历史恢复，切换之前的版本为 `a907f0614`。
