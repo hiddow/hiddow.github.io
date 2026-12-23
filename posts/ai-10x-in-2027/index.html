@@ -5,443 +5,14 @@
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
 <meta name="description" content="Elad Gil 对 2027 年 AI 发展、智能体与产业落地的预测，中文版。">
 <title>2027：AI 的十倍加速 — Elad Gil</title>
-<link rel="preconnect" href="https://fonts.googleapis.com">
-<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-<link href="https://fonts.googleapis.com/css2?family=IBM+Plex+Mono:wght@400;500&amp;family=Noto+Sans+SC:wght@400;500;600;700&amp;family=Noto+Serif+SC:wght@600;700;900&amp;display=swap" rel="stylesheet">
-<style>
-/* Balanced Tech Editorial · Centered Header + Open Canvas · 24 Sections · Noto Serif SC + Noto Sans SC + IBM Plex Mono · Crisp White #FFFFFF + Cobalt #2A47D4 / Burnt Amber #B84214 · 0px Radius · Pull Quote Emphasis · SVG Icons + 4 Conceptual Vector Charts */
-
-:root {
-  --paper: #FFFFFF;
-  --ink: #111318;
-  --ink2: #2D323E;
-  --mute: #525968;
-  --hair: #DFE3EA;
-  --tint: #F4F6FA;
-  --accent: #2A47D4;
-  --accent-text: #1B33A6;
-  --accent-2: #B84214;
-  --accent-2-text: #8F2F0A;
-  --accent-3: #0D7A66;
-  --pad-x: clamp(24px, 10.4vw, 112px);
-}
-
-*, *::before, *::after { box-sizing: border-box; }
-
-html {
-  background: var(--paper);
-  color: var(--ink);
-  font-family: 'Noto Sans SC', -apple-system, BlinkMacSystemFont, sans-serif;
-  font-size: 16.5px;
-  line-height: 1.82;
-  -webkit-font-smoothing: antialiased;
-}
-
-body {
-  margin: 0;
-  padding: 64px var(--pad-x) 92px;
-  background: var(--paper);
-}
-
-.page {
-  display: grid;
-  grid-template-columns: repeat(12, minmax(0, 1fr));
-  gap: 0 24px;
-}
-
-.span-all { grid-column: 1 / -1; }
-.measure { grid-column: 2 / 12; max-width: 72ch; }
-.wide { grid-column: 1 / -1; }
-
-@media screen and (max-width: 900px) {
-  .measure { grid-column: 1 / -1; max-width: 100%; }
-}
-
-/* Header */
-.hero {
-  grid-column: 1 / -1;
-  padding-bottom: 44px;
-  border-bottom: 2px solid var(--ink);
-  margin-bottom: 48px;
-}
-
-h1 {
-  font-family: 'Noto Serif SC', Georgia, serif;
-  font-size: clamp(40px, 6.2vw, 72px);
-  font-weight: 900;
-  line-height: 1.15;
-  letter-spacing: -0.02em;
-  color: var(--ink);
-  margin: 0 0 20px;
-  text-wrap: pretty;
-}
-
-.deck {
-  font-size: clamp(19px, 2.1vw, 23px);
-  font-weight: 500;
-  line-height: 1.5;
-  color: var(--ink2);
-  margin: 0 0 18px;
-  max-width: 60ch;
-}
-
-.meta {
-  font-size: 14px;
-  color: var(--mute);
-  display: flex;
-  flex-wrap: wrap;
-  gap: 8px 20px;
-  align-items: center;
-}
-
-.meta a {
-  color: var(--accent-text);
-  text-decoration: underline;
-  text-underline-offset: 3px;
-}
-
-/* Typography & Sections */
-.lead-prose {
-  margin-bottom: 52px;
-}
-
-.lead-prose p {
-  font-size: 17.5px;
-  line-height: 1.85;
-  color: var(--ink2);
-  margin: 0 0 18px;
-}
-
-.sec {
-  grid-column: 1 / -1;
-  margin-top: 64px;
-  padding-top: 32px;
-  border-top: 1px solid var(--hair);
-  display: grid;
-  grid-template-columns: repeat(12, minmax(0, 1fr));
-  gap: 0 24px;
-}
-
-.sec-body {
-  grid-column: 2 / 12;
-  max-width: 72ch;
-}
-
-@media screen and (max-width: 900px) {
-  .sec-body { grid-column: 1 / -1; max-width: 100%; }
-}
-
-.sec-head {
-  grid-column: 2 / 12;
-  display: flex;
-  align-items: flex-start;
-  gap: 14px;
-  margin-bottom: 20px;
-}
-
-@media screen and (max-width: 900px) {
-  .sec-head { grid-column: 1 / -1; }
-}
-
-.sec-icon {
-  flex: 0 0 36px;
-  width: 36px;
-  height: 36px;
-  color: var(--accent);
-  margin-top: 2px;
-}
-
-.sec-icon.amber { color: var(--accent-2); }
-.sec-icon.teal { color: var(--accent-3); }
-
-h2 {
-  font-family: 'Noto Serif SC', Georgia, serif;
-  font-size: clamp(24px, 3vw, 32px);
-  font-weight: 700;
-  line-height: 1.3;
-  letter-spacing: -0.01em;
-  color: var(--ink);
-  margin: 0;
-  text-wrap: pretty;
-}
-
-h3 {
-  font-size: 18px;
-  font-weight: 700;
-  color: var(--ink);
-  margin: 26px 0 8px;
-  display: flex;
-  align-items: center;
-  gap: 8px;
-}
-
-p {
-  color: var(--ink2);
-  margin: 0 0 18px;
-  font-size: 16.5px;
-  line-height: 1.85;
-}
-
-p:last-child { margin-bottom: 0; }
-
-strong {
-  color: var(--ink);
-  font-weight: 600;
-}
-
-em {
-  font-style: italic;
-}
-
-.aside-note {
-  color: var(--mute);
-  font-size: 15px;
-}
-
-/* Lists */
-ul, ol {
-  margin: 14px 0 20px;
-  padding-left: 24px;
-  color: var(--ink2);
-}
-
-li {
-  margin-bottom: 10px;
-  line-height: 1.78;
-}
-
-li strong { color: var(--ink); }
-
-/* Pull Quote */
-.pull-quote {
-  grid-column: 2 / 12;
-  margin: 34px 0 30px;
-  padding: 6px 0 6px 26px;
-  border-left: 4px solid var(--accent);
-  font-family: 'Noto Serif SC', Georgia, serif;
-  font-size: clamp(22px, 2.6vw, 29px);
-  font-weight: 700;
-  line-height: 1.48;
-  color: var(--ink);
-}
-
-.pull-quote cite {
-  display: block;
-  margin-top: 10px;
-  font-family: 'Noto Sans SC', sans-serif;
-  font-style: normal;
-  font-size: 14px;
-  font-weight: 500;
-  color: var(--mute);
-}
-
-@media screen and (max-width: 900px) {
-  .pull-quote { grid-column: 1 / -1; }
-}
-
-/* Figures & Charts */
-figure {
-  grid-column: 1 / -1;
-  margin: 36px 0 28px;
-  padding: 0;
-}
-
-.fig-title {
-  font-size: 19px;
-  font-weight: 700;
-  line-height: 1.35;
-  color: var(--ink);
-  margin: 0 0 12px;
-}
-
-figure svg.chart {
-  display: block;
-  width: 100%;
-  height: auto;
-  overflow: visible;
-}
-
-figcaption {
-  font-size: 13px;
-  color: var(--mute);
-  margin-top: 10px;
-  line-height: 1.5;
-}
-
-.mono {
-  font-family: 'IBM Plex Mono', monospace;
-  font-size: 12.5px;
-}
-
-/* Pure CSS SVG hover delight */
-svg.chart .hover-item {
-  transition: opacity 0.16s ease;
-  cursor: default;
-}
-svg.chart:hover .hover-item:not(:hover) {
-  opacity: 0.72;
-}
-
-/* Open Table */
-.table-wrap {
-  grid-column: 1 / -1;
-  overflow-x: auto;
-  margin: 30px 0 24px;
-}
-
-table {
-  width: 100%;
-  border-collapse: collapse;
-  font-size: 15px;
-  text-align: left;
-}
-
-th {
-  font-weight: 700;
-  color: var(--ink);
-  border-bottom: 2px solid var(--ink);
-  padding: 12px 14px 10px 0;
-  vertical-align: bottom;
-  font-size: 14px;
-}
-
-td {
-  color: var(--ink2);
-  border-bottom: 1px solid var(--hair);
-  padding: 14px 14px 14px 0;
-  vertical-align: top;
-  line-height: 1.6;
-}
-
-td.num {
-  font-family: 'IBM Plex Mono', monospace;
-  font-size: 14px;
-  font-weight: 500;
-  color: var(--ink);
-  white-space: nowrap;
-}
-
-/* Multi-column open strips */
-.strip-3 {
-  grid-column: 1 / -1;
-  display: grid;
-  grid-template-columns: repeat(3, minmax(0, 1fr));
-  gap: 24px 28px;
-  margin: 26px 0 22px;
-}
-
-.strip-2 {
-  grid-column: 2 / 12;
-  display: grid;
-  grid-template-columns: repeat(2, minmax(0, 1fr));
-  gap: 24px 32px;
-  margin: 22px 0 18px;
-}
-
-@media screen and (max-width: 820px) {
-  .strip-3, .strip-2 {
-    grid-column: 1 / -1;
-    grid-template-columns: 1fr;
-    gap: 20px;
-  }
-}
-
-.strip-item {
-  border-top: 2px solid var(--accent);
-  padding-top: 14px;
-}
-
-.strip-item.amber { border-top-color: var(--accent-2); }
-.strip-item.teal { border-top-color: var(--accent-3); }
-
-.strip-num {
-  font-family: 'IBM Plex Mono', monospace;
-  font-size: 28px;
-  font-weight: 500;
-  color: var(--accent-text);
-  line-height: 1.2;
-  margin-bottom: 6px;
-}
-
-.strip-item.amber .strip-num { color: var(--accent-2-text); }
-.strip-item.teal .strip-num { color: #095C4C; }
-
-.strip-item h4 {
-  font-size: 16.5px;
-  font-weight: 700;
-  color: var(--ink);
-  margin: 0 0 6px;
-}
-
-.strip-item p {
-  font-size: 14.5px;
-  line-height: 1.68;
-  margin: 0;
-}
-
-/* Full-bleed closing band */
-.band {
-  grid-column: 1 / -1;
-  margin: 68px calc(-1 * var(--pad-x)) 0;
-  padding: 52px var(--pad-x) 56px;
-  background: var(--tint);
-  border-top: 2px solid var(--ink);
-}
-
-.band-inner {
-  max-width: 72ch;
-  margin: 0 auto;
-}
-
-.band h2 {
-  margin-bottom: 18px;
-}
-
-/* Footer sources */
-.sources {
-  grid-column: 1 / -1;
-  margin-top: 52px;
-  padding-top: 24px;
-  border-top: 1px solid var(--hair);
-  font-size: 14px;
-  color: var(--mute);
-}
-
-.sources h2 {
-  font-family: 'Noto Sans SC', sans-serif;
-  font-size: 16px;
-  margin-bottom: 10px;
-}
-
-.sources a {
-  color: var(--accent-text);
-  text-decoration: underline;
-  text-underline-offset: 2px;
-}
-
-@media print {
-  @page { size: A4; margin: 12mm 8mm; background: var(--paper, #fff); }
-  :root { --pad-x: 4mm; }
-  html, body { -webkit-print-color-adjust: exact; print-color-adjust: exact; }
-  body { margin: 0 !important; padding: 0 var(--pad-x) !important; }
-  *:not(.img-wrap) { overflow: visible !important; }
-  * { white-space: normal !important; }
-  section, .sec, .sec-s { margin-top: 32px !important; }
-  table { display: table !important; width: 100% !important; max-width: 100% !important; table-layout: auto !important; border-collapse: collapse; font-size: 12px; }
-  thead { display: table-header-group; }
-  tfoot { display: table-row-group; }
-  th, td { overflow-wrap: break-word; padding: 6px 8px !important; }
-  img, svg { max-width: 100% !important; max-height: 185mm; height: auto; }
-  pre, code { white-space: pre-wrap !important; overflow-wrap: break-word; }
-  tr, li, dt, dd, img, svg, figure, blockquote, pre, article, section > div > div, section > div:has(> h2:last-child, > h3:last-child), .strip-3, .strip-2 { break-inside: avoid; }
-  h1, h2, h3, h4, h5, h6, dt, :first-child:has(+ h2, + h3, + h4) { break-after: avoid; break-inside: avoid; }
-  p { orphans: 3; widows: 3; }
-  main > :last-child, section:last-child, ol:last-child, ul:last-child, li:last-child { margin-bottom: 0 !important; }
-}
-</style>
+<link rel="stylesheet" href="/styles/ifshare.css">
+<meta name="theme-color" content="#ffffff">
+<link rel="alternate" type="application/rss+xml" title="IfShare" href="/rss.xml">
+<link rel="icon" type="image/svg+xml" href="/mark.svg">
+<link rel="canonical" href="https://hiddow.github.io/posts/ai-10x-in-2027/">
 </head>
-<body>
-<nav aria-label="博客导航" style="margin-bottom:24px;font-size:14px"><a href="../../" style="color:#1B33A6;text-underline-offset:3px">← 返回 IfShare</a></nav>
+<body class="reader">
+<header class="site-header"><div class="masthead"><a class="brand" href="/" aria-label="IfShare 首页"><img src="/mark.svg" alt="" width="26" height="26"><span>IfShare</span></a><nav aria-label="博客导航"><a href="/#articles">全部文章</a><a href="/rss.xml">RSS</a></nav></div></header>
 <main class="page">
 
   <header class="hero">
@@ -453,6 +24,35 @@ td.num {
       <span>原文：<a href="https://blog.eladgil.com/p/ai-10x-in-2027" target="_blank" rel="noopener noreferrer">Elad Blog | Substack</a> · <a href="https://x.com/eladgil/status/2133665154470683001" target="_blank" rel="noopener noreferrer">X 原帖</a></span>
     </div>
   </header>
+<details class="contents">
+<summary>文章目录 <span>24 节</span></summary>
+<ol>
+<li><a href="#section-01">驶向奇点的加速坡道</a></li>
+<li><a href="#section-02">AI 指数律：认知与落地是线性的，能力是指数级的</a></li>
+<li><a href="#section-03">指数型公司 vs 线性公司</a></li>
+<li><a href="#section-04">AI 世界的 99%、1% 和 0.0001%</a></li>
+<li><a href="#section-05">为智能体时代重构公司</a></li>
+<li><a href="#section-06">智能体蜂群（Agentic Swarms）</a></li>
+<li><a href="#section-07">为什么 AI 圈的公关做得这么烂？</a></li>
+<li><a href="#section-08">网络安全：偿还三十多年的安全欠账</a></li>
+<li><a href="#section-09">突然之间一切都管用了：S 曲线叠加</a></li>
+<li><a href="#section-10">智能体蜂群与系统性思维</a></li>
+<li><a href="#section-11">弱 RSI 与强 RSI</a></li>
+<li><a href="#section-12">智能体治理将成为新风口</a></li>
+<li><a href="#section-13">赛道大融合</a></li>
+<li><a href="#section-14">AI 时代，放弃要更快</a></li>
+<li><a href="#section-15">硬件设计提速，软硬件协同兴起</a></li>
+<li><a href="#section-16">全栈垂直整合的生物制药</a></li>
+<li><a href="#section-17">高阶生物黑客（Biohacking）</a></li>
+<li><a href="#section-18">日益透明的世界</a></li>
+<li><a href="#section-19">物理学</a></li>
+<li><a href="#section-20">AI 品味（Taste）</a></li>
+<li><a href="#section-21">开源与开放权重</a></li>
+<li><a href="#section-22">各国的 AI 入局方式</a></li>
+<li><a href="#section-23">AI 对冲基金</a></li>
+<li><a href="#section-24">时间错位与乐观主义</a></li>
+</ol>
+</details>
 
   <div class="measure lead-prose">
     <p>AI 领域的一切都在持续加速。科技界正处在一片剧烈的动荡期，几乎没有什么是不变或确定的。每一周都在发生巨变，如今的一年，体感上就像正常周期里的两三年。一年前的事件或技术突破（Claude Opus 4.5 才发布了一年！）感觉已经像是上个时代的事了。有的公司能在两年内从零冲到 10 亿美元营收，而世界上绝大多数人，其实还没怎么感受到 AI 带来的真正冲击。数学界已经跨过了自己的拐点；生物学正在剧变（但受限于监管和线下湿实验的物理周期，见效会慢一些）；机器人领域不断冒出很酷的早期成果；弱递归自我改进（弱 RSI）也正一步步照进现实。</p>
@@ -462,7 +62,7 @@ td.num {
   </div>
 
   <!-- 1. Ramp into the singularity -->
-  <section class="sec">
+  <section class="sec" id="section-01">
     <div class="sec-head">
       <svg class="sec-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
         <path d="M3 19 L9 17 Q16 14 21 4"/><polyline points="16 4 21 4 21 9"/><line x1="3" y1="21" x2="21" y2="21" stroke-opacity="0.35"/>
@@ -475,7 +75,7 @@ td.num {
   </section>
 
   <!-- 2. AI exponent -->
-  <section class="sec">
+  <section class="sec" id="section-02">
     <div class="sec-head">
       <svg class="sec-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
         <path d="M3 20 Q13 19 20 5"/><line x1="3" y1="20" x2="20" y2="12" stroke-dasharray="3 2.5"/><line x1="3" y1="20" x2="20" y2="16" stroke-opacity="0.45"/>
@@ -492,7 +92,8 @@ td.num {
 
     <figure>
       <p class="fig-title">能力指数级狂飙与线性传播、滞后部署之间，正拉开越来越大的“认知差”与“落地差”</p>
-      <svg class="chart" viewBox="0 0 720 340" role="img" aria-label="AI能力指数增长 vs 信息传播与实际部署的线性滞后示意图">
+      <div class="chart-scroll" role="region" tabindex="0" aria-label="AI能力指数增长 vs 信息传播与实际部署的线性滞后示意图，可横向滚动">
+<svg class="chart" viewBox="0 0 720 340" role="img" aria-label="AI能力指数增长 vs 信息传播与实际部署的线性滞后示意图">
         <!-- Gridlines -->
         <line x1="70" y1="270" x2="670" y2="270" stroke="#111318" stroke-width="1.4"/>
         <line x1="70" y1="270" x2="70" y2="40" stroke="#111318" stroke-width="1.4"/>
@@ -544,12 +145,14 @@ td.num {
         <text x="56" y="54" font-size="12.5" fill="#525968" text-anchor="end">高</text>
         <text x="56" y="268" font-size="12.5" fill="#525968" text-anchor="end">低</text>
       </svg>
+</div>
+<p class="chart-hint" aria-hidden="true">← 左右滑动查看完整图表 →</p>
       <figcaption>概念示意图：据 Elad Gil 原文“认知差（顶尖实验室领先湾区 AI 半年 → 科技界半年 → 主流社会 1 年+）”与“部署滞后”论述绘制，纵轴为相对能力/渗透水平，无具体绝对数值。</figcaption>
     </figure>
   </section>
 
   <!-- 3. Exponential vs Linear Companies -->
-  <section class="sec">
+  <section class="sec" id="section-03">
     <div class="sec-head">
       <svg class="sec-icon amber" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
         <polyline points="22 7 13.5 15.5 8.5 10.5 2 17"/><polyline points="16 7 22 7 22 13"/>
@@ -569,7 +172,7 @@ td.num {
   </section>
 
   <!-- 4. The 99%, 1%, 0.0001% -->
-  <section class="sec">
+  <section class="sec" id="section-04">
     <div class="sec-head">
       <svg class="sec-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
         <polygon points="12 3 21 20 3 20"/><line x1="7.5" y1="12" x2="16.5" y2="12"/><line x1="9.8" y1="7.5" x2="14.2" y2="7.5"/>
@@ -605,7 +208,7 @@ td.num {
   </section>
 
   <!-- 5. Reworking companies -->
-  <section class="sec">
+  <section class="sec" id="section-05">
     <div class="sec-head">
       <svg class="sec-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
         <rect x="9" y="3" width="6" height="5" rx="1"/><rect x="3" y="16" width="6" height="5" rx="1"/><rect x="15" y="16" width="6" height="5" rx="1"/><path d="M12 8v4M6 16v-4h12v4"/>
@@ -621,7 +224,7 @@ td.num {
   </section>
 
   <!-- 6. Agentic Swarms -->
-  <section class="sec">
+  <section class="sec" id="section-06">
     <div class="sec-head">
       <svg class="sec-icon teal" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
         <circle cx="12" cy="12" r="2.5"/><circle cx="5" cy="7" r="2"/><circle cx="19" cy="7" r="2"/><circle cx="5" cy="17" r="2"/><circle cx="19" cy="17" r="2"/><line x1="7" y1="8.5" x2="10" y2="10.5"/><line x1="17" y1="8.5" x2="14" y2="10.5"/><line x1="7" y1="15.5" x2="10" y2="13.5"/><line x1="17" y1="15.5" x2="14" y2="13.5"/>
@@ -635,7 +238,7 @@ td.num {
   </section>
 
   <!-- 7. PR -->
-  <section class="sec">
+  <section class="sec" id="section-07">
     <div class="sec-head">
       <svg class="sec-icon amber" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
         <path d="M21 15a2 2 0 0 1-2 2H7l-4 4V5a2 2 0 0 1 2-2h14a2 2 0 0 1 2 2z"/><line x1="9" y1="9" x2="15" y2="9"/><line x1="9" y1="13" x2="13" y2="13"/>
@@ -650,7 +253,7 @@ td.num {
   </section>
 
   <!-- 8. Cyber -->
-  <section class="sec">
+  <section class="sec" id="section-08">
     <div class="sec-head">
       <svg class="sec-icon amber" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
         <path d="M12 22s8-4 8-10V5l-8-3-8 3v7c0 6 8 10 8 10z"/><line x1="12" y1="8" x2="12" y2="12"/><circle cx="12" cy="15.5" r="0.6" fill="currentColor"/>
@@ -666,7 +269,7 @@ td.num {
   </section>
 
   <!-- 9. Stacking S Curves -->
-  <section class="sec">
+  <section class="sec" id="section-09">
     <div class="sec-head">
       <svg class="sec-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
         <path d="M3 18 C8 18 9 6 15 6 H21"/><path d="M3 20 C11 20 12 10 18 10 H21" stroke-opacity="0.45"/>
@@ -686,7 +289,8 @@ td.num {
 
     <figure>
       <p class="fig-title">过去五年的 AI 进步，本质上是一个又一个领域接连跨过拐点的 S 曲线叠加</p>
-      <svg class="chart" viewBox="0 0 720 330" role="img" aria-label="多行业 S 型曲线叠加示意图">
+      <div class="chart-scroll" role="region" tabindex="0" aria-label="多行业 S 型曲线叠加示意图，可横向滚动">
+<svg class="chart" viewBox="0 0 720 330" role="img" aria-label="多行业 S 型曲线叠加示意图">
         <line x1="64" y1="264" x2="668" y2="264" stroke="#111318" stroke-width="1.4"/>
         <line x1="64" y1="264" x2="64" y2="40" stroke="#111318" stroke-width="1.4"/>
         <line x1="64" y1="190" x2="668" y2="190" stroke="#DFE3EA" stroke-width="1" stroke-dasharray="4 4"/>
@@ -726,12 +330,14 @@ td.num {
         <text x="378" y="290" font-size="13" fill="#525968" text-anchor="middle">2025</text>
         <text x="635" y="290" font-size="13" fill="#525968" text-anchor="middle">2028+</text>
       </svg>
+</div>
+<p class="chart-hint" aria-hidden="true">← 左右滑动查看完整图表 →</p>
       <figcaption>概念示意图：展示不同学科与市场从早期探索到“突然管用”的 S 曲线叠加顺序（虚线表示正在发生/预期加速的阶段）。</figcaption>
     </figure>
   </section>
 
   <!-- 10. Systems thinking -->
-  <section class="sec">
+  <section class="sec" id="section-10">
     <div class="sec-head">
       <svg class="sec-icon teal" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
         <circle cx="12" cy="12" r="3"/><circle cx="12" cy="12" r="8" stroke-dasharray="4 3"/>
@@ -744,7 +350,7 @@ td.num {
   </section>
 
   <!-- 11. Weak & Strong RSI -->
-  <section class="sec">
+  <section class="sec" id="section-11">
     <div class="sec-head">
       <svg class="sec-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
         <path d="M21 12a9 9 0 1 1-3-6.7L21 8"/><polyline points="21 3 21 8 16 8"/>
@@ -758,7 +364,8 @@ td.num {
 
     <figure>
       <p class="fig-title">Ali Ghodsi 定义的“强递归自我改进（强 RSI）”四要素闭环</p>
-      <svg class="chart" viewBox="0 0 720 176" role="img" aria-label="强 RSI 四要素循环示意图">
+      <div class="chart-scroll" role="region" tabindex="0" aria-label="强 RSI 四要素循环示意图，可横向滚动">
+<svg class="chart" viewBox="0 0 720 176" role="img" aria-label="强 RSI 四要素循环示意图">
         <!-- Step 1 -->
         <g class="hover-item">
           <title>每代模型训练所需的算力规模越来越小</title>
@@ -809,12 +416,14 @@ td.num {
         <polyline points="90 130 95 122 100 130" fill="none" stroke="#B84214" stroke-width="1.8"/>
         <text x="362" y="145" font-size="12.5" fill="#8F2F0A" text-anchor="middle" font-weight="600">新一代模型持续驱动下一轮自我改进</text>
       </svg>
+</div>
+<p class="chart-hint" aria-hidden="true">← 左右滑动查看完整图表 →</p>
       <figcaption>图解：基于原文引用的 Databricks CEO Ali Ghodsi 强 RSI 四要素框架；目前行业仅处于“弱 RSI”阶段。</figcaption>
     </figure>
   </section>
 
   <!-- 12. Governance -->
-  <section class="sec">
+  <section class="sec" id="section-12">
     <div class="sec-head">
       <svg class="sec-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
         <rect x="4" y="11" width="16" height="10" rx="2"/><path d="M8 11V7a4 4 0 0 1 8 0v4"/>
@@ -827,7 +436,7 @@ td.num {
   </section>
 
   <!-- 13. The great convergence -->
-  <section class="sec">
+  <section class="sec" id="section-13">
     <div class="sec-head">
       <svg class="sec-icon amber" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
         <circle cx="9" cy="12" r="6"/><circle cx="15" cy="12" r="6"/>
@@ -842,7 +451,7 @@ td.num {
   </section>
 
   <!-- 14. Give up faster -->
-  <section class="sec">
+  <section class="sec" id="section-14">
     <div class="sec-head">
       <svg class="sec-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
         <polygon points="5 4 15 12 5 20 5 4"/><line x1="19" y1="5" x2="19" y2="19"/>
@@ -855,7 +464,7 @@ td.num {
   </section>
 
   <!-- 15. Hardware -->
-  <section class="sec">
+  <section class="sec" id="section-15">
     <div class="sec-head">
       <svg class="sec-icon teal" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
         <rect x="7" y="7" width="10" height="10" rx="1"/><line x1="9" y1="3" x2="9" y2="7"/><line x1="15" y1="3" x2="15" y2="7"/><line x1="9" y1="17" x2="9" y2="21"/><line x1="15" y1="17" x2="15" y2="21"/><line x1="3" y1="9" x2="7" y2="9"/><line x1="3" y1="15" x2="7" y2="15"/><line x1="17" y1="9" x2="21" y2="9"/><line x1="17" y1="15" x2="21" y2="15"/>
@@ -870,7 +479,7 @@ td.num {
   </section>
 
   <!-- 16. Biopharma -->
-  <section class="sec">
+  <section class="sec" id="section-16">
     <div class="sec-head">
       <svg class="sec-icon teal" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
         <path d="M9 3h6M10 3v6l-5 9a2 2 0 0 0 1.7 3h10.6a2 2 0 0 0 1.7-3l-5-9V3"/><line x1="8" y1="15" x2="16" y2="15"/>
@@ -885,7 +494,7 @@ td.num {
   </section>
 
   <!-- 17. Biohacking -->
-  <section class="sec">
+  <section class="sec" id="section-17">
     <div class="sec-head">
       <svg class="sec-icon amber" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
         <path d="M7 3c0 5 10 7 10 12s-10 3-10 6"/><path d="M17 3c0 5-10 7-10 12s10 3 10 6"/>
@@ -901,7 +510,7 @@ td.num {
   </section>
 
   <!-- 18. Transparency -->
-  <section class="sec">
+  <section class="sec" id="section-18">
     <div class="sec-head">
       <svg class="sec-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
         <path d="M2 12s4-7 10-7 10 7 10 7-4 7-10 7-10-7-10-7z"/><circle cx="12" cy="12" r="3"/>
@@ -915,7 +524,7 @@ td.num {
   </section>
 
   <!-- 19. Physics -->
-  <section class="sec">
+  <section class="sec" id="section-19">
     <div class="sec-head">
       <svg class="sec-icon teal" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
         <circle cx="12" cy="12" r="1.8" fill="currentColor"/><ellipse cx="12" cy="12" rx="9" ry="4" transform="rotate(30 12 12)"/><ellipse cx="12" cy="12" rx="9" ry="4" transform="rotate(-30 12 12)"/>
@@ -928,7 +537,7 @@ td.num {
   </section>
 
   <!-- 20. AI Taste -->
-  <section class="sec">
+  <section class="sec" id="section-20">
     <div class="sec-head">
       <svg class="sec-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
         <circle cx="12" cy="12" r="9"/><polygon points="16.2 7.8 14.1 14.1 7.8 16.2 9.9 9.9 16.2 7.8"/>
@@ -941,7 +550,7 @@ td.num {
       <p><strong>第二类品味（解题品味）</strong>：AI 会选择人类意想不到的路径去解决问题。就像它曾用颠覆性的招法下围棋、把人类短期内根本联想不到的方法拼在一起解开数学难题一样——这种异于人类的思维方式，接下来还会如何重塑物理学、材料学和其他硬核领域？</p>
     </div>
 
-    <div class="table-wrap">
+    <div class="table-wrap" role="region" tabindex="0" aria-label="表格，可横向滚动">
       <table>
         <thead>
           <tr>
@@ -972,7 +581,7 @@ td.num {
   </section>
 
   <!-- 21. Open Source -->
-  <section class="sec">
+  <section class="sec" id="section-21">
     <div class="sec-head">
       <svg class="sec-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
         <polyline points="8 6 2 12 8 18"/><polyline points="16 6 22 12 16 18"/><line x1="14" y1="4" x2="10" y2="20"/>
@@ -985,7 +594,7 @@ td.num {
   </section>
 
   <!-- 22. Countries -->
-  <section class="sec">
+  <section class="sec" id="section-22">
     <div class="sec-head">
       <svg class="sec-icon teal" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
         <circle cx="12" cy="12" r="9"/><line x1="3" y1="12" x2="21" y2="12"/><path d="M12 3a14 14 0 0 1 0 18M12 3a14 14 0 0 0 0 18"/>
@@ -998,7 +607,7 @@ td.num {
   </section>
 
   <!-- 23. AI hedgefunds -->
-  <section class="sec">
+  <section class="sec" id="section-23">
     <div class="sec-head">
       <svg class="sec-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
         <line x1="6" y1="20" x2="6" y2="14"/><line x1="12" y1="20" x2="12" y2="10"/><line x1="18" y1="20" x2="18" y2="4"/>
@@ -1015,7 +624,7 @@ td.num {
   </section>
 
   <!-- 24. Closing band -->
-  <section class="band">
+  <section class="band" id="section-24">
     <div class="band-inner">
       <h2>时间错位与乐观主义</h2>
       <p>科幻小说《迷宫夫人》（<em>Lady of Mazes</em>）设想了一个后奇点世界：来自不同历史阶段的社会形态彼此虚拟叠加在一起。</p>
@@ -1033,5 +642,6 @@ td.num {
   </footer>
 
 </main>
+<footer class="site-footer"><a href="/#articles">← 返回全部文章</a><a href="/rss.xml">RSS 订阅</a></footer>
 </body>
 </html>

@@ -6,22 +6,32 @@
 <meta name="description" content="在智能体工作流普及的当下，如何避免从认知卸载滑向认知投降，通过提问、验证与日常校准守住工程判断力。">
 <title>当智能体替你干活时，如何保持批判性思维 — Addy Osmani</title>
 <link rel="canonical" href="https://hiddow.github.io/posts/critical-thinking-when-agents-do-the-work/">
-<link rel="preconnect" href="https://fonts.googleapis.com">
-<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-<link href="https://fonts.googleapis.com/css2?family=Noto+Sans+SC:wght@400;500;600;700&amp;family=Noto+Serif+SC:wght@600;700;900&amp;display=swap" rel="stylesheet">
-<style>
-:root{--paper:#fff;--ink:#111318;--ink2:#2d323e;--mute:#525968;--hair:#dfe3ea;--tint:#f4f6fa;--blue:#2a47d4;--blue2:#1b33a6}
-*{box-sizing:border-box}html{background:var(--paper);color:var(--ink);font-family:'Noto Sans SC',-apple-system,BlinkMacSystemFont,sans-serif;font-size:16.5px;line-height:1.85;-webkit-font-smoothing:antialiased}body{margin:0;padding:40px clamp(22px,8vw,112px) 86px}.page,nav{max-width:880px;margin:auto}nav{font-size:14px;margin-bottom:24px}a{color:var(--blue2);text-underline-offset:3px;overflow-wrap:anywhere}.hero{padding:28px 0 38px;border-bottom:2px solid var(--ink);margin-bottom:38px}h1,h2{font-family:'Noto Serif SC','Songti SC',Georgia,serif;line-height:1.3;text-wrap:balance}h1{font-size:clamp(35px,6vw,64px);letter-spacing:-.02em;margin:0 0 18px}.deck{font-size:clamp(18px,2.2vw,22px);line-height:1.6;color:var(--ink2);margin:0 0 18px}.meta{color:var(--mute);font-size:14px;display:flex;gap:8px 18px;flex-wrap:wrap}.lead,.body{max-width:72ch;margin-inline:auto}.lead p,.body p{color:var(--ink2);margin:0 0 18px}.sec{padding-top:28px;margin-top:48px;border-top:1px solid var(--hair)}.sec h2{font-size:clamp(24px,3vw,32px);margin:0 0 22px}.body ul{margin:12px 0 22px;padding-left:24px;color:var(--ink2)}.body li{margin-bottom:12px}.body strong{color:var(--ink);font-weight:700}.body .quote{border-left:4px solid var(--blue);padding:6px 0 6px 20px;margin:28px 0 30px;color:var(--ink);font-family:'Noto Serif SC',serif;font-size:clamp(20px,2.5vw,25px);font-weight:700;line-height:1.6}.sources{border-top:1px solid var(--hair);margin-top:44px;padding-top:22px;color:var(--mute);font-size:14px}.sources h2{font:700 17px 'Noto Sans SC',sans-serif;margin:0 0 8px}.sources p{margin:0 0 8px}@media(max-width:600px){body{padding-top:22px}.hero{padding-top:12px}.sec{margin-top:36px}.body ul{padding-left:20px}}@media print{body{padding:0 4mm}h1,h2{break-after:avoid}.quote,li{break-inside:avoid}}
-</style>
+<link rel="stylesheet" href="/styles/ifshare.css">
+<meta name="theme-color" content="#ffffff">
+<link rel="alternate" type="application/rss+xml" title="IfShare" href="/rss.xml">
+<link rel="icon" type="image/svg+xml" href="/mark.svg">
 </head>
-<body>
-<nav><a href="/">← 返回 IfShare</a></nav>
+<body class="reader">
+<header class="site-header"><div class="masthead"><a class="brand" href="/" aria-label="IfShare 首页"><img src="/mark.svg" alt="" width="26" height="26"><span>IfShare</span></a><nav aria-label="博客导航"><a href="/#articles">全部文章</a><a href="/rss.xml">RSS</a></nav></div></header>
 <main class="page">
 <header class="hero">
 <h1>当智能体替你干活时，如何保持批判性思维</h1>
 <p class="deck">在智能体工作流普及的当下，如何避免从认知卸载滑向认知投降，通过提问、验证与日常校准守住工程判断力。</p>
 <div class="meta"><span>原文作者：<a href="https://x.com/addyosmani">Addy Osmani</a></span><span>原发日期：<time datetime="2026-11-03">2026 年 11 月 3 日</time></span><span>中文译文 · 校订</span><span><a href="https://x.com/addyosmani/status/2117512471930167377">阅读英文原文 ↗</a></span></div>
 </header>
+<details class="contents">
+<summary>文章目录 <span>8 节</span></summary>
+<ol>
+<li><a href="#spectrum">卸载、让渡与投降</a></li>
+<li><a href="#questions">我常问自己的几个问题</a></li>
+<li><a href="#verification">把验证变成习惯</a></li>
+<li><a href="#review">真正留心生成出来的内容</a></li>
+<li><a href="#quality">高质量输入，才有高质量输出</a></li>
+<li><a href="#accountability">“可模型以后在这方面会比我更强”</a></li>
+<li><a href="#daily">融入日常的几个小练习</a></li>
+<li><a href="#checklist">带走这份随身清单</a></li>
+</ol>
+</details>
 <div class="lead">
 <p>过去，人们教导我们这样运用批判性思维：面对新信息时，保持谦逊的好奇心和合理的怀疑精神——兼听不同观点，再形成自己的判断。这话放到今天依然没错，但现实是，随着越来越多的日常工作交由智能体（Agent）流转，日常工作中越来越少有事情会<strong>迫使我进行批判性思考</strong>。对于那些已经全面拥抱智能体工作流的工程师和产品人（同时并行跑好几个会话，并且坚信模型还会越来越强），我先表明立场：我本人就是这类工具的重度拥趸。写这篇文章，绝不是要劝大家少用智能体工作流。</p>
 <p>我的目的只有一个：在这个很容易把任何事情委派给智能体的世界里，帮你守住批判性思维。</p>
@@ -126,5 +136,6 @@
 
 <footer class="sources"><h2>原文来源</h2><p>Addy Osmani, <a href="https://x.com/addyosmani/status/2117512471930167377">Critical thinking when agents do the work</a>（2026 年 11 月 3 日）。</p><p>校对参照：<a href="https://www.techtwitter.com/articles/critical-thinking-when-agents-do-the-work-2117512471930167377">英文原文镜像</a>。本文为中文译文，正文第一人称均指原作者。</p></footer>
 </main>
+<footer class="site-footer"><a href="/#articles">← 返回全部文章</a><a href="/rss.xml">RSS 订阅</a></footer>
 </body>
 </html>

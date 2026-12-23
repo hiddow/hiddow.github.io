@@ -2,35 +2,4 @@
 import Site from '../layouts/Site.astro';
 import { articles } from '../lib/articles.mjs';
 ---
-<Site>
-  <section class="hero" aria-labelledby="site-title">
-    <p class="eyebrow">个人博客 / IFShare</p>
-    <h1 id="site-title">技术、产品与阅读</h1>
-    <p class="intro">记录值得琢磨的技术、产品和文章。</p>
-  </section>
-  <section id="articles" aria-labelledby="articles-title">
-    <h2 id="articles-title" class="section-title">文章</h2>
-    {articles.map((post) => (
-      <article class="entry">
-        <div class="meta"><span>{post.language}</span><span>原文 <time datetime={post.originalDate}>{post.originalDate}</time></span></div>
-        <h3><a href={post.href}>{post.title}<span aria-hidden="true"> ↗</span></a></h3>
-        <p>{post.description}</p>
-        <div class="tags">{post.tags.map((tag) => <span>{tag}</span>)}</div>
-      </article>
-    ))}
-  </section>
-</Site>
-<style>
-  .hero{padding:clamp(44px,8vw,105px) 0 clamp(38px,6vw,72px);border-bottom:2px solid var(--ink)}
-  .eyebrow,.meta{font-size:.82rem;letter-spacing:.055em;color:var(--blue);font-weight:650;margin:0}
-  h1,h3{font-family:"Songti SC","Noto Serif CJK SC",Georgia,serif;line-height:1.2;margin:0;text-wrap:balance}
-  h1{font-size:clamp(2.35rem,7vw,4.6rem);margin:.3em 0;letter-spacing:-.04em;font-weight:800}
-  .intro,.entry p{margin:0;color:var(--muted)}
-  .section-title{font-size:1rem;margin:26px 0 0}
-  .entry{padding:24px 0 26px;border-bottom:1px solid var(--rule)}
-  .meta,.tags{display:flex;align-items:center;flex-wrap:wrap;gap:8px 16px}
-  h3{font-size:clamp(1.55rem,4vw,2.4rem);margin:.35em 0 .45em}
-  h3 span{font:500 .7em system-ui;color:var(--blue)}
-  .tags{font-size:.79rem;margin-top:15px;color:var(--muted)}
-  .tags span{border:1px solid var(--rule);padding:2px 8px}
-</style>
+<Site><div class="index-layout"><div class="feed"><section class="intro" aria-labelledby="site-title"><p class="eyebrow">晓光的个人博客</p><h1 id="site-title">技术、产品与阅读</h1><p class="subtitle">记录值得琢磨的技术、产品和文章。</p></section><section id="articles" aria-labelledby="articles-title"><div class="list-heading"><h2 id="articles-title">最新文章</h2><span>{articles.length} 篇</span></div>{articles.map((post) => (<article class="entry"><div class="byline"><span class="author">{post.author}</span><span aria-hidden="true">·</span><span>原文 <time datetime={post.originalDate}>{post.originalDate}</time></span></div><h3><a href={post.href}>{post.title}</a></h3><p>{post.description}</p><div class="entry-foot"><span>{post.language}</span><div class="tags">{post.tags.slice(0, 3).map((tag) => <span>{tag}</span>)}</div></div></article>))}</section></div><aside class="about" aria-labelledby="about-title"><div class="about-mark"><img src="/mark.svg" alt="" width="32" height="32"></div><h2 id="about-title">关于 IfShare</h2><p>晓光的个人博客，记录技术、产品与阅读。</p><a class="subscribe" href="/rss.xml">订阅 RSS <span aria-hidden="true">↗</span></a></aside></div></Site>
